@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Illustrative render of solar panels with DC cables and connectors">
+  <defs>
+    <linearGradient id="bgs" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef3f8"/>
+      <stop offset="100%" stop-color="#d7e2ee"/>
+    </linearGradient>
+    <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f4f78"/>
+      <stop offset="100%" stop-color="#0a2745"/>
+    </linearGradient>
+    <pattern id="cells2" width="40" height="30" patternUnits="userSpaceOnUse">
+      <rect width="40" height="30" fill="url(#p2)"/>
+      <path d="M0 0H40M0 15H40M0 30H40M0 0V30M20 0V30M40 0V30" stroke="#168ac5" stroke-opacity="0.35" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bgs)"/>
+
+  <!-- panels -->
+  <g transform="rotate(-6 600 350)">
+    <rect x="120" y="140" width="440" height="280" rx="8" fill="url(#cells2)" stroke="#0a2745" stroke-width="8"/>
+    <rect x="640" y="140" width="440" height="280" rx="8" fill="url(#cells2)" stroke="#0a2745" stroke-width="8"/>
+    <rect x="120" y="140" width="960" height="280" rx="8" fill="#ffffff" opacity="0.05"/>
+  </g>
+
+  <!-- cables -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M560 420C620 500 680 500 740 420" stroke="#0f2233" stroke-width="14"/>
+    <path d="M560 420C620 500 680 500 740 420" stroke="#ef4d4d" stroke-width="6" stroke-dasharray="18 22"/>
+  </g>
+
+  <!-- connectors -->
+  <g transform="translate(600,470)">
+    <rect x="-10" y="-26" width="70" height="52" rx="12" fill="#0f2233"/>
+    <rect x="56" y="-18" width="46" height="36" rx="10" fill="#168ac5"/>
+    <rect x="100" y="-12" width="30" height="24" rx="8" fill="#f5c928"/>
+  </g>
+  <g transform="translate(470,500) rotate(-18)">
+    <rect x="0" y="0" width="64" height="48" rx="12" fill="#0f2233"/>
+    <rect x="60" y="8" width="40" height="32" rx="10" fill="#168ac5"/>
+  </g>
+
+  <!-- combiner box -->
+  <g transform="translate(820,420)">
+    <rect x="0" y="0" width="200" height="150" rx="14" fill="#e6ecf3" stroke="#9fb0c4" stroke-width="3"/>
+    <rect x="20" y="22" width="160" height="52" rx="8" fill="#0f2233"/>
+    <g fill="#3ddc84">
+      <circle cx="44" cy="110" r="8"/>
+      <circle cx="70" cy="110" r="8" fill="#f5c928"/>
+    </g>
+    <rect x="100" y="100" width="60" height="20" rx="10" fill="#dbe4ee"/>
+  </g>
+
+  <ellipse cx="600" cy="700" rx="440" ry="30" fill="#0a2745" opacity="0.08"/>
+</svg>

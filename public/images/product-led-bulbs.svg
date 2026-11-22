@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Illustrative render of the LED bulb range">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e4ebf3"/>
+    </linearGradient>
+    <radialGradient id="g3" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f5c928" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#f5c928" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbe4ee"/>
+    </linearGradient>
+    <linearGradient id="bs" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b9c8d8"/>
+      <stop offset="50%" stop-color="#f2f6fa"/>
+      <stop offset="100%" stop-color="#96a9bd"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg3)"/>
+  <circle cx="600" cy="330" r="330" fill="url(#g3)"/>
+
+  <!-- three bulbs -->
+  <g transform="translate(220,170) scale(0.92)">
+    <ellipse cx="90" cy="90" rx="90" ry="98" fill="url(#gl)" stroke="#c3cfdd" stroke-width="3"/>
+    <ellipse cx="90" cy="90" rx="62" ry="68" fill="#f5c928" opacity="0.72"/>
+    <ellipse cx="66" cy="62" rx="20" ry="26" fill="#ffffff" opacity="0.8"/>
+    <rect x="60" y="180" width="60" height="16" rx="6" fill="#9fb0c4"/>
+    <rect x="64" y="196" width="52" height="76" rx="4" fill="url(#bs)"/>
+    <g stroke="#9fb0c4" stroke-width="4">
+      <path d="M64 212H116M64 226H116M64 240H116M64 254H116"/>
+    </g>
+    <path d="M72 272H108L100 290H80Z" fill="#8fa3b8"/>
+  </g>
+
+  <g transform="translate(470,140) scale(1.05)">
+    <ellipse cx="90" cy="90" rx="90" ry="98" fill="url(#gl)" stroke="#c3cfdd" stroke-width="3"/>
+    <ellipse cx="90" cy="90" rx="62" ry="68" fill="#9fe3f5" opacity="0.8"/>
+    <ellipse cx="66" cy="62" rx="20" ry="26" fill="#ffffff" opacity="0.85"/>
+    <rect x="60" y="180" width="60" height="16" rx="6" fill="#9fb0c4"/>
+    <rect x="64" y="196" width="52" height="76" rx="4" fill="url(#bs)"/>
+    <g stroke="#9fb0c4" stroke-width="4">
+      <path d="M64 212H116M64 226H116M64 240H116M64 254H116"/>
+    </g>
+    <path d="M72 272H108L100 290H80Z" fill="#8fa3b8"/>
+  </g>
+
+  <g transform="translate(750,190) scale(0.86)">
+    <ellipse cx="90" cy="90" rx="90" ry="98" fill="url(#gl)" stroke="#c3cfdd" stroke-width="3"/>
+    <ellipse cx="90" cy="90" rx="62" ry="68" fill="#ffffff" opacity="0.9"/>
+    <ellipse cx="66" cy="62" rx="20" ry="26" fill="#ffffff" opacity="0.9"/>
+    <rect x="60" y="180" width="60" height="16" rx="6" fill="#9fb0c4"/>
+    <rect x="64" y="196" width="52" height="76" rx="4" fill="url(#bs)"/>
+    <g stroke="#9fb0c4" stroke-width="4">
+      <path d="M64 212H116M64 226H116M64 240H116M64 254H116"/>
+    </g>
+  </g>
+
+  <ellipse cx="600" cy="690" rx="420" ry="26" fill="#0a2745" opacity="0.08"/>
+</svg>

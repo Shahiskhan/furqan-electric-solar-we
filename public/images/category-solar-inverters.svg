@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Illustrative render of a rooftop solar array from above">
+  <defs>
+    <linearGradient id="rf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef3f8"/>
+      <stop offset="100%" stop-color="#cfdae6"/>
+    </linearGradient>
+    <linearGradient id="mod" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f4f78"/>
+      <stop offset="45%" stop-color="#168ac5"/>
+      <stop offset="100%" stop-color="#0d3154"/>
+    </linearGradient>
+    <pattern id="cells" width="34" height="26" patternUnits="userSpaceOnUse">
+      <rect width="34" height="26" fill="url(#mod)"/>
+      <path d="M0 0H34M0 13H34M0 26H34M0 0V26M17 0V26M34 0V26" stroke="#0a2745" stroke-opacity="0.55" stroke-width="1.2"/>
+    </pattern>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a9dcf5" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a9dcf5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#rf)"/>
+  <g opacity="0.35" stroke="#b9c8d8" stroke-width="2">
+    <path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200M200 0V750M400 0V750M600 0V750M800 0V750M1000 0V750"/>
+  </g>
+  <g transform="rotate(-8 600 375)">
+    <g>
+      <rect x="90" y="90" width="320" height="170" rx="6" fill="url(#cells)" stroke="#0a2745" stroke-width="6"/>
+      <rect x="450" y="90" width="320" height="170" rx="6" fill="url(#cells)" stroke="#0a2745" stroke-width="6"/>
+      <rect x="810" y="90" width="320" height="170" rx="6" fill="url(#cells)" stroke="#0a2745" stroke-width="6"/>
+      <rect x="90" y="300" width="320" height="170" rx="6" fill="url(#cells)" stroke="#0a2745" stroke-width="6"/>
+      <rect x="450" y="300" width="320" height="170" rx="6" fill="url(#cells)" stroke="#0a2745" stroke-width="6"/>
+      <rect x="810" y="300" width="320" height="170" rx="6" fill="url(#cells)" stroke="#0a2745" stroke-width="6"/>
+      <rect x="90" y="510" width="320" height="170" rx="6" fill="url(#cells)" stroke="#0a2745" stroke-width="6"/>
+      <rect x="450" y="510" width="320" height="170" rx="6" fill="url(#cells)" stroke="#0a2745" stroke-width="6"/>
+      <rect x="810" y="510" width="320" height="170" rx="6" fill="url(#cells)" stroke="#0a2745" stroke-width="6"/>
+    </g>
+    <rect x="90" y="90" width="1040" height="590" rx="10" fill="url(#sheen)"/>
+  </g>
+  <g stroke="#e0b41b" stroke-width="3" opacity="0.8" fill="none">
+    <path d="M60 720C90 660 120 700 150 640"/>
+  </g>
+  <rect x="0" y="0" width="1200" height="750" fill="#103b63" opacity="0.05"/>
+</svg>

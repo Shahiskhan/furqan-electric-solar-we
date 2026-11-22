@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Furqan Electric and Solar Energy System — solar inverters, VFD drives and electrical equipment">
+  <defs>
+    <linearGradient id="ogbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071c33"/>
+      <stop offset="55%" stop-color="#103b63"/>
+      <stop offset="100%" stop-color="#168ac5"/>
+    </linearGradient>
+    <linearGradient id="ogmark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#168ac5"/>
+      <stop offset="100%" stop-color="#103b63"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogbg)"/>
+  <g opacity="0.18" stroke="#ffffff" stroke-width="1">
+    <path d="M0 90H1200M0 200H1200M0 310H1200M0 420H1200M0 530H1200"/>
+    <path d="M100 0V630M300 0V630M500 0V630M700 0V630M900 0V630M1100 0V630"/>
+  </g>
+
+  <g transform="translate(96,90)">
+    <rect width="120" height="120" rx="28" fill="url(#ogmark)"/>
+    <path d="M36 30h48v13H51v15h23v13H51v29H36z" fill="#ffffff"/>
+    <circle cx="84" cy="80" r="14" fill="#f5c928"/>
+  </g>
+
+  <text x="96" y="290" font-family="Sora, Inter, sans-serif" font-size="62" font-weight="700" fill="#ffffff">
+    Furqan Electric
+  </text>
+  <text x="96" y="352" font-family="Inter, sans-serif" font-size="30" font-weight="500" fill="#9fd0e8">
+    &amp; Solar Energy System (SMC) Pvt. Ltd.
+  </text>
+
+  <rect x="96" y="404" width="820" height="1" fill="#ffffff" opacity="0.25"/>
+
+  <text x="96" y="466" font-family="Inter, sans-serif" font-size="28" fill="#f5c928">
+    Solar Inverters · VFD Drives · LED Lighting · Industrial Electrical
+  </text>
+  <text x="96" y="516" font-family="Inter, sans-serif" font-size="24" fill="#ffffff" opacity="0.7">
+    In-house assembly &amp; functional testing
+  </text>
+
+  <circle cx="1040" cy="480" r="120" fill="#f5c928" opacity="0.18"/>
+  <circle cx="1040" cy="480" r="70" fill="#f5c928" opacity="0.35"/>
+</svg>

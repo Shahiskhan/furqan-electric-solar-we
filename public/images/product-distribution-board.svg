@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Illustrative render of a metal distribution board with breakers">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f8fb"/>
+      <stop offset="100%" stop-color="#dde5ee"/>
+    </linearGradient>
+    <linearGradient id="cab5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef3f8"/>
+      <stop offset="100%" stop-color="#c3cfdd"/>
+    </linearGradient>
+    <linearGradient id="brk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d7e1ec"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg5)"/>
+  <rect y="600" width="1200" height="150" fill="#cbd7e4"/>
+
+  <!-- cabinet -->
+  <rect x="330" y="90" width="540" height="500" rx="16" fill="url(#cab5)" stroke="#8fa3b8" stroke-width="3"/>
+  <rect x="352" y="112" width="496" height="456" rx="8" fill="#dfe7f0" stroke="#c3cfdd" stroke-width="2"/>
+
+  <!-- DIN rails -->
+  <rect x="380" y="200" width="440" height="16" rx="4" fill="#96a9bd"/>
+  <rect x="380" y="420" width="440" height="16" rx="4" fill="#96a9bd"/>
+
+  <!-- breakers row 1 -->
+  <g fill="url(#brk)" stroke="#96a9bd" stroke-width="2">
+    <rect x="390" y="170" width="56" height="96" rx="6"/>
+    <rect x="456" y="170" width="56" height="96" rx="6"/>
+    <rect x="522" y="170" width="56" height="96" rx="6"/>
+    <rect x="588" y="170" width="56" height="96" rx="6"/>
+    <rect x="654" y="170" width="56" height="96" rx="6"/>
+    <rect x="720" y="170" width="56" height="96" rx="6"/>
+  </g>
+  <g fill="#103b63">
+    <rect x="406" y="190" width="24" height="34" rx="4"/>
+    <rect x="472" y="190" width="24" height="34" rx="4"/>
+    <rect x="538" y="190" width="24" height="34" rx="4"/>
+    <rect x="604" y="190" width="24" height="34" rx="4"/>
+    <rect x="670" y="190" width="24" height="34" rx="4"/>
+    <rect x="736" y="190" width="24" height="34" rx="4"/>
+  </g>
+
+  <!-- main switch -->
+  <rect x="390" y="290" width="120" height="100" rx="8" fill="url(#brk)" stroke="#96a9bd" stroke-width="2"/>
+  <rect x="408" y="310" width="84" height="40" rx="6" fill="#103b63"/>
+  <circle cx="450" cy="370" r="12" fill="#f5c928"/>
+
+  <!-- row 2 -->
+  <g fill="url(#brk)" stroke="#96a9bd" stroke-width="2">
+    <rect x="390" y="390" width="56" height="96" rx="6"/>
+    <rect x="456" y="390" width="56" height="96" rx="6"/>
+    <rect x="522" y="390" width="56" height="96" rx="6"/>
+  </g>
+  <g fill="#103b63">
+    <rect x="406" y="410" width="24" height="34" rx="4"/>
+    <rect x="472" y="410" width="24" height="34" rx="4"/>
+    <rect x="538" y="410" width="24" height="34" rx="4"/>
+  </g>
+
+  <!-- wiring -->
+  <g fill="none" stroke-linecap="round" stroke-width="6" opacity="0.85">
+    <path d="M418 266v30c0 20 20 30 60 40" stroke="#ef4d4d"/>
+    <path d="M484 266v20c0 20 10 30 40 40" stroke="#f5c928"/>
+    <path d="M550 266v18c0 18 -10 30 -30 40" stroke="#3ddc84"/>
+  </g>
+  <rect x="380" y="520" width="440" height="14" rx="7" fill="#e0b41b" opacity="0.8"/>
+
+  <ellipse cx="600" cy="640" rx="320" ry="24" fill="#0a2745" opacity="0.1"/>
+</svg>

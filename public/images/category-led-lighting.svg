@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Illustrative render of LED bulbs and an LED floodlight">
+  <defs>
+    <linearGradient id="bgl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f9fc"/>
+      <stop offset="100%" stop-color="#e4ebf3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5c928" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#f5c928" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#f5c928" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dfe7f0"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c3cfdd"/>
+      <stop offset="50%" stop-color="#f2f6fa"/>
+      <stop offset="100%" stop-color="#9fb0c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bgl)"/>
+  <circle cx="380" cy="330" r="300" fill="url(#glow)"/>
+  <circle cx="820" cy="420" r="260" fill="url(#glow)" opacity="0.7"/>
+
+  <!-- bulb 1 -->
+  <g transform="translate(300,150)">
+    <ellipse cx="80" cy="80" rx="80" ry="88" fill="url(#glass)" stroke="#c3cfdd" stroke-width="3"/>
+    <ellipse cx="80" cy="80" rx="56" ry="62" fill="#f5c928" opacity="0.75"/>
+    <ellipse cx="60" cy="56" rx="18" ry="24" fill="#ffffff" opacity="0.75"/>
+    <rect x="52" y="160" width="56" height="16" rx="6" fill="#9fb0c4"/>
+    <rect x="56" y="176" width="48" height="70" rx="4" fill="url(#base)"/>
+    <g stroke="#9fb0c4" stroke-width="4">
+      <path d="M56 190H104M56 202H104M56 214H104M56 226H104"/>
+    </g>
+    <path d="M64 246H96L88 262H72Z" fill="#8fa3b8"/>
+  </g>
+
+  <!-- bulb 2 -->
+  <g transform="translate(500,230) scale(0.78)">
+    <ellipse cx="80" cy="80" rx="80" ry="88" fill="url(#glass)" stroke="#c3cfdd" stroke-width="3"/>
+    <ellipse cx="80" cy="80" rx="56" ry="62" fill="#9fe3f5" opacity="0.8"/>
+    <ellipse cx="60" cy="56" rx="18" ry="24" fill="#ffffff" opacity="0.8"/>
+    <rect x="52" y="160" width="56" height="16" rx="6" fill="#9fb0c4"/>
+    <rect x="56" y="176" width="48" height="70" rx="4" fill="url(#base)"/>
+    <g stroke="#9fb0c4" stroke-width="4">
+      <path d="M56 190H104M56 202H104M56 214H104M56 226H104"/>
+    </g>
+  </g>
+
+  <!-- floodlight -->
+  <g transform="translate(700,250)">
+    <rect x="0" y="40" width="300" height="190" rx="18" fill="#2b3f56"/>
+    <rect x="18" y="58" width="264" height="154" rx="12" fill="#0f2233"/>
+    <g fill="#ffffff" opacity="0.9">
+      <rect x="34" y="74" width="52" height="52" rx="6"/>
+      <rect x="94" y="74" width="52" height="52" rx="6"/>
+      <rect x="154" y="74" width="52" height="52" rx="6"/>
+      <rect x="214" y="74" width="52" height="52" rx="6"/>
+      <rect x="34" y="134" width="52" height="52" rx="6"/>
+      <rect x="94" y="134" width="52" height="52" rx="6"/>
+      <rect x="154" y="134" width="52" height="52" rx="6"/>
+      <rect x="214" y="134" width="52" height="52" rx="6"/>
+    </g>
+    <rect x="110" y="230" width="80" height="26" rx="8" fill="#8fa3b8"/>
+    <rect x="120" y="256" width="60" height="96" rx="10" fill="#c3cfdd"/>
+    <g opacity="0.5" fill="#f5c928">
+      <polygon points="0,60 -90,90 -90,190 0,240"/>
+    </g>
+  </g>
+
+  <ellipse cx="600" cy="700" rx="440" ry="30" fill="#0a2745" opacity="0.08"/>
+</svg>

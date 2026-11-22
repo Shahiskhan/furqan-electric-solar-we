@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Illustrative render of a galvanised rooftop solar mounting structure">
+  <defs>
+    <linearGradient id="bg7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef3f8"/>
+      <stop offset="100%" stop-color="#cfdae6"/>
+    </linearGradient>
+    <linearGradient id="galv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f6fa"/>
+      <stop offset="50%" stop-color="#c3cfdd"/>
+      <stop offset="100%" stop-color="#8fa3b8"/>
+    </linearGradient>
+    <linearGradient id="mod7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f4f78"/>
+      <stop offset="100%" stop-color="#0a2745"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg7)"/>
+
+  <!-- legs / trusses -->
+  <g fill="url(#galv)" stroke="#8fa3b8" stroke-width="2">
+    <polygon points="180,600 200,600 260,300 240,300"/>
+    <polygon points="420,600 440,600 480,300 460,300"/>
+    <polygon points="680,600 700,600 700,300 680,300"/>
+    <polygon points="920,600 940,600 900,300 880,300"/>
+    <polygon points="1020,600 1040,600 1000,300 980,300"/>
+  </g>
+  <!-- rails -->
+  <rect x="200" y="292" width="840" height="18" rx="4" fill="url(#galv)"/>
+  <rect x="170" y="420" width="880" height="14" rx="4" fill="url(#galv)" opacity="0.8"/>
+  <rect x="180" y="530" width="880" height="14" rx="4" fill="url(#galv)" opacity="0.6"/>
+  <!-- diagonals -->
+  <g stroke="#8fa3b8" stroke-width="6">
+    <path d="M240 420L460 300M460 420L480 300M700 420L700 300M900 420L880 300M1000 420L980 300"/>
+  </g>
+
+  <!-- module clamps -->
+  <g fill="#168ac5">
+    <rect x="300" y="280" width="26" height="26" rx="4"/>
+    <rect x="560" y="280" width="26" height="26" rx="4"/>
+    <rect x="820" y="280" width="26" height="26" rx="4"/>
+  </g>
+
+  <!-- module outline (ghost) -->
+  <rect x="250" y="130" width="300" height="170" rx="6" fill="url(#mod7)" opacity="0.55" stroke="#0a2745" stroke-width="6"/>
+  <rect x="580" y="130" width="300" height="170" rx="6" fill="url(#mod7)" opacity="0.55" stroke="#0a2745" stroke-width="6"/>
+  <g stroke="#168ac5" stroke-opacity="0.35" stroke-width="1.5">
+    <path d="M250 186H550M250 242H550M580 186H880M580 242H880"/>
+    <path d="M350 130V300M450 130V300M680 130V300M780 130V300"/>
+  </g>
+
+  <!-- bolts -->
+  <g fill="#103b63">
+    <circle cx="313" cy="293" r="7"/>
+    <circle cx="573" cy="293" r="7"/>
+    <circle cx="833" cy="293" r="7"/>
+  </g>
+
+  <!-- roof line -->
+  <path d="M0 600 L1200 600 L1200 750 L0 750 Z" fill="#e9eef5"/>
+  <path d="M0 600H1200" stroke="#a9bacd" stroke-width="4"/>
+</svg>

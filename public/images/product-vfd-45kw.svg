@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Illustrative render of a heavy duty 45 kW VFD drive cabinet">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f7fa"/>
+      <stop offset="100%" stop-color="#d7e1ec"/>
+    </linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1f4468"/>
+      <stop offset="60%" stop-color="#103b63"/>
+      <stop offset="100%" stop-color="#0a2745"/>
+    </linearGradient>
+    <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bff0fb"/>
+      <stop offset="100%" stop-color="#168ac5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg2)"/>
+  <rect y="600" width="1200" height="150" fill="#cbd7e4"/>
+
+  <!-- cabinet -->
+  <rect x="380" y="60" width="440" height="560" rx="12" fill="url(#c2)"/>
+  <rect x="380" y="60" width="440" height="560" rx="12" fill="none" stroke="#071c33" stroke-width="4"/>
+  <line x1="600" y1="60" x2="600" y2="620" stroke="#071c33" stroke-width="4" opacity="0.6"/>
+
+  <!-- left door -->
+  <rect x="402" y="84" width="182" height="130" rx="8" fill="#071c33"/>
+  <rect x="416" y="98" width="154" height="102" rx="4" fill="url(#s2)" opacity="0.88"/>
+  <g fill="#071c33" opacity="0.78">
+    <rect x="430" y="114" width="70" height="12" rx="6"/>
+    <rect x="430" y="136" width="110" height="8" rx="4"/>
+    <rect x="430" y="156" width="90" height="8" rx="4"/>
+  </g>
+  <g>
+    <circle cx="428" cy="252" r="14" fill="#3ddc84"/>
+    <circle cx="466" cy="252" r="14" fill="#f5c928"/>
+    <circle cx="504" cy="252" r="14" fill="#ef4d4d"/>
+    <circle cx="542" cy="252" r="14" fill="#8fa3b8"/>
+  </g>
+  <g fill="#071c33" opacity="0.45">
+    <rect x="402" y="300" width="182" height="8" rx="4"/>
+    <rect x="402" y="322" width="182" height="8" rx="4"/>
+    <rect x="402" y="344" width="182" height="8" rx="4"/>
+  </g>
+
+  <!-- right door vents -->
+  <rect x="616" y="84" width="182" height="380" rx="8" fill="#071c33" opacity="0.55"/>
+  <g stroke="#4a6480" stroke-width="5">
+    <path d="M638 110H776M638 140H776M638 170H776M638 200H776M638 230H776M638 260H776M638 290H776M638 320H776M638 350H776M638 380H776M638 410H776M638 440H776"/>
+  </g>
+
+  <!-- handle -->
+  <rect x="586" y="200" width="14" height="100" rx="7" fill="#8fa3b8"/>
+
+  <!-- base -->
+  <rect x="380" y="620" width="440" height="24" rx="6" fill="#071c33"/>
+  <ellipse cx="600" cy="670" rx="320" ry="24" fill="#0a2745" opacity="0.12"/>
+</svg>

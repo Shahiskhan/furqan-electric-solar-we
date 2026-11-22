@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Illustrative render of DC solar cables and MC4 connectors">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f9fc"/>
+      <stop offset="100%" stop-color="#dfe7f0"/>
+    </linearGradient>
+    <linearGradient id="cbl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#28496b"/>
+      <stop offset="100%" stop-color="#071c33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg8)"/>
+
+  <!-- cable coils -->
+  <g fill="none" stroke-width="34" stroke-linecap="round" opacity="0.95">
+    <circle cx="330" cy="380" r="170" stroke="#0f2233"/>
+    <circle cx="330" cy="380" r="126" stroke="#152b41"/>
+    <circle cx="330" cy="380" r="82" stroke="#0f2233"/>
+  </g>
+  <circle cx="330" cy="380" r="180" fill="#ffffff" opacity="0.5"/>
+  <circle cx="330" cy="380" r="168" fill="none" stroke="#168ac5" stroke-width="3" opacity="0.35"/>
+
+  <!-- cable tail -->
+  <path d="M480 420C620 460 700 520 820 470" stroke="url(#cbl)" stroke-width="26" fill="none" stroke-linecap="round"/>
+
+  <!-- red cable -->
+  <path d="M160 620C300 700 480 660 640 620" stroke="#c23b3b" stroke-width="22" fill="none" stroke-linecap="round"/>
+
+  <!-- connectors -->
+  <g transform="translate(790,410) rotate(-12)">
+    <rect x="0" y="0" width="90" height="70" rx="16" fill="#0f2233"/>
+    <rect x="84" y="14" width="60" height="42" rx="12" fill="#168ac5"/>
+    <rect x="138" y="20" width="40" height="30" rx="10" fill="#f5c928"/>
+    <g stroke="#8fa3b8" stroke-width="3">
+      <path d="M110 14V0M110 70V56"/>
+    </g>
+  </g>
+  <g transform="translate(930,300) rotate(22)">
+    <rect x="0" y="0" width="90" height="70" rx="16" fill="#0f2233"/>
+    <rect x="84" y="14" width="60" height="42" rx="12" fill="#c23b3b"/>
+    <rect x="138" y="20" width="40" height="30" rx="10" fill="#f5c928"/>
+  </g>
+
+  <g transform="translate(120,500)">
+    <rect x="0" y="0" width="180" height="110" rx="14" fill="#eef3f8" stroke="#a9bacd" stroke-width="3"/>
+    <g fill="#103b63">
+      <rect x="20" y="20" width="140" height="10" rx="5"/>
+      <rect x="20" y="42" width="90" height="10" rx="5"/>
+      <rect x="20" y="64" width="110" height="10" rx="5"/>
+    </g>
+    <rect x="20" y="84" width="70" height="10" rx="5" fill="#f5c928"/>
+  </g>
+
+  <ellipse cx="600" cy="700" rx="440" ry="28" fill="#0a2745" opacity="0.07"/>
+</svg>

@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Furqan Electric & Solar — Design tokens (Tailwind CSS v4 theme)
+   ------------------------------------------------------------------ */
+@theme {
+    --color-navy: #103b63;
+    --color-navy-700: #0d3154;
+    --color-navy-800: #0a2745;
+    --color-navy-900: #071c33;
+    --color-electric: #168ac5;
+    --color-electric-600: #1277ab;
+    --color-electric-50: #eef7fc;
+    --color-solar: #f5c928;
+    --color-solar-600: #e0b41b;
+    --color-solar-50: #fdf7e0;
+    --color-slate-ink: #172b3a;
+    --color-slate-muted: #55677a;
+    --color-mist: #f5f7fa;
+    --color-mist-200: #e8edf3;
+    --color-hairline: #dde5ee;
+
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
+    --radius-3xl: 1.75rem;
+
+    --shadow-soft: 0 1px 2px rgba(16, 59, 99, 0.04), 0 8px 24px -12px rgba(16, 59, 99, 0.14);
+    --shadow-lift: 0 2px 4px rgba(16, 59, 99, 0.05), 0 18px 40px -20px rgba(16, 59, 99, 0.28);
+    --shadow-glow: 0 18px 50px -24px rgba(22, 138, 197, 0.55);
+
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+    * {
+        border-color: var(--color-hairline);
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+    }
+
+    html.lenis,
+    html.lenis body {
+        height: auto;
+    }
+
+    .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-stopped {
+        overflow: hidden;
+    }
+
+    body {
+        margin: 0;
+        background-color: #ffffff;
+        color: var(--color-slate-ink);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-display);
+        color: var(--color-navy);
+        letter-spacing: -0.022em;
+        line-height: 1.1;
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-electric);
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+
+    ::selection {
+        background: var(--color-solar);
+        color: var(--color-navy);
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+        }
+    }
+}
+
+@layer components {
+    .container-page {
+        width: 100%;
+        margin-inline: auto;
+        max-width: 80rem;
+        padding-inline: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+        .container-page {
+            padding-inline: 2rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .container-page {
+            padding-inline: 2.5rem;
+        }
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-electric);
+    }
+
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .grid-lines {
+        background-image: linear-gradient(to right,
+                rgba(255, 255, 255, 0.06) 1px,
+                transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-size: 72px 72px;
+    }
+
+    .dot-grid {
+        background-image: radial-gradient(rgba(16, 59, 99, 0.12) 1px, transparent 1px);
+        background-size: 22px 22px;
+    }
+
+    .no-scrollbar {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+}

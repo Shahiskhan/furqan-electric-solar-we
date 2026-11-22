@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Illustrative render of an installed industrial control panel on a plant floor">
+  <defs>
+    <linearGradient id="bgp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f8fb"/>
+      <stop offset="100%" stop-color="#dfe7f0"/>
+    </linearGradient>
+    <linearGradient id="cabp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e9eef5"/>
+      <stop offset="60%" stop-color="#cbd7e4"/>
+      <stop offset="100%" stop-color="#a9bacd"/>
+    </linearGradient>
+    <linearGradient id="scrp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bff0fb"/>
+      <stop offset="100%" stop-color="#168ac5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bgp)"/>
+  <rect y="0" width="1200" height="600" fill="#eaf0f7"/>
+  <g stroke="#dbe4ee" stroke-width="3">
+    <path d="M0 140H1200M0 280H1200M0 420H1200"/>
+  </g>
+
+  <!-- concrete plinth -->
+  <rect x="260" y="570" width="680" height="60" rx="8" fill="#b9c8d8"/>
+  <rect x="260" y="570" width="680" height="60" rx="8" fill="#ffffff" opacity="0.15"/>
+
+  <!-- cabinet -->
+  <rect x="300" y="110" width="600" height="470" rx="14" fill="url(#cabp)" stroke="#8fa3b8" stroke-width="3"/>
+  <rect x="322" y="132" width="556" height="426" rx="8" fill="#eef3f8" stroke="#c3cfdd" stroke-width="2"/>
+  <line x1="600" y1="132" x2="600" y2="558" stroke="#c3cfdd" stroke-width="3"/>
+
+  <!-- left door: HMI + buttons -->
+  <rect x="352" y="164" width="220" height="150" rx="8" fill="#0f2233"/>
+  <rect x="366" y="178" width="192" height="122" rx="4" fill="url(#scrp)" opacity="0.9"/>
+  <g fill="#071c33" opacity="0.8">
+    <rect x="384" y="196" width="90" height="12" rx="6"/>
+    <rect x="384" y="220" width="150" height="8" rx="4"/>
+    <rect x="384" y="240" width="120" height="8" rx="4"/>
+    <rect x="384" y="260" width="140" height="8" rx="4"/>
+  </g>
+  <g>
+    <circle cx="382" cy="356" r="18" fill="#3ddc84" stroke="#1f9c5a" stroke-width="2"/>
+    <circle cx="434" cy="356" r="18" fill="#f5c928" stroke="#b8911a" stroke-width="2"/>
+    <circle cx="486" cy="356" r="18" fill="#ef4d4d" stroke="#b83636" stroke-width="2"/>
+  </g>
+  <g fill="#8fa3b8">
+    <rect x="352" y="410" width="220" height="8" rx="4"/>
+    <rect x="352" y="434" width="180" height="8" rx="4"/>
+  </g>
+
+  <!-- right door: indicators -->
+  <rect x="626" y="164" width="220" height="120" rx="8" fill="#ffffff" stroke="#c3cfdd" stroke-width="2"/>
+  <g fill="#103b63">
+    <rect x="648" y="186" width="80" height="10" rx="5"/>
+    <rect x="648" y="210" width="60" height="10" rx="5"/>
+    <rect x="648" y="234" width="96" height="10" rx="5"/>
+  </g>
+  <g>
+    <circle cx="782" cy="196" r="9" fill="#3ddc84"/>
+    <circle cx="812" cy="196" r="9" fill="#3ddc84" opacity="0.45"/>
+    <circle cx="782" cy="236" r="9" fill="#f5c928"/>
+  </g>
+  <g stroke="#8fa3b8" stroke-width="3">
+    <path d="M648 320H824M648 356H824M648 392H824M648 428H824M648 464H824"/>
+  </g>
+
+  <!-- handles -->
+  <rect x="572" y="300" width="14" height="90" rx="7" fill="#7d90a6"/>
+  <rect x="614" y="300" width="14" height="90" rx="7" fill="#7d90a6"/>
+
+  <!-- cable tray above -->
+  <rect x="240" y="60" width="720" height="20" rx="6" fill="#c3cfdd"/>
+  <g stroke="#0f2233" stroke-width="7" fill="none" opacity="0.75">
+    <path d="M420 110V80"/>
+    <path d="M600 110V80"/>
+    <path d="M780 110V80"/>
+  </g>
+
+  <!-- floor -->
+  <rect y="630" width="1200" height="120" fill="#cbd7e4"/>
+  <ellipse cx="600" cy="650" rx="380" ry="22" fill="#0a2745" opacity="0.1"/>
+</svg>
