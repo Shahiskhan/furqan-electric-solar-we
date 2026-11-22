@@ -5,23 +5,25 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { SmartImage } from "@/components/ui/smart-image";
 import { galleryItems } from "@/data/company";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 
 const previewItems = galleryItems.filter((item) => item.photo !== "workshopFloor").slice(0, 5);
 
 export function GalleryPreview() {
+  const t = useT();
   return (
     <section className="bg-white py-20 sm:py-24" aria-labelledby="gallery-preview-heading">
       <div className="container-page">
         <SectionHeading
-          eyebrow="Visual Reference"
-          title={<span id="gallery-preview-heading">Electrical work, warehouse spaces and solar</span>}
+          eyebrow={t("Visual Reference")}
+          title={<span id="gallery-preview-heading">{t("Electrical work, warehouse spaces and solar")}</span>}
           description="Illustrative stock photography that provides context for our electrical and solar product ranges."
           action={
             <Link
               to="/gallery"
               className="inline-flex h-11 items-center gap-2 rounded-full border border-navy/15 px-5 text-[13.5px] font-600 text-navy transition hover:bg-mist"
             >
-              Open full gallery
+              {t("Open full gallery")}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           }
@@ -42,7 +44,7 @@ export function GalleryPreview() {
             >
               <SmartImage
                 photo={item.photo}
-                alt={item.alt}
+                alt={t(item.alt)}
                 sizes={index === 0
                   ? "(min-width: 1024px) 50vw, 100vw"
                   : "(min-width: 1024px) 25vw, 50vw"}
@@ -50,8 +52,8 @@ export function GalleryPreview() {
                 className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
               />
               <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy-900/85 via-navy-900/25 to-transparent p-4">
-                <p className="text-[12.5px] font-600 text-white">{item.title}</p>
-                <p className="text-[10px] tracking-[0.14em] uppercase text-solar">{item.category}</p>
+                <p className="text-[12.5px] font-600 text-white">{t(item.title)}</p>
+                <p className="text-[10px] tracking-[0.14em] uppercase text-solar">{t(item.category)}</p>
               </figcaption>
             </motion.figure>
           ))}

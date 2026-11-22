@@ -5,8 +5,10 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Reveal } from "@/components/motion/Reveal";
 import { site } from "@/config/site";
 import { buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
+import { useT } from "@/i18n";
 
 export default function ContactPage() {
+  const t = useT();
   const [mapFailed, setMapFailed] = useState(false);
 
   return (
@@ -17,9 +19,9 @@ export default function ContactPage() {
         path="/contact"
       />
       <PageHeader
-        eyebrow="Contact Us"
-        title="Let's discuss your electrical or solar requirement"
-        description="Reach us by WhatsApp or phone for product guidance and quotations."
+        eyebrow={t("Contact Us")}
+        title={t("Let's discuss your electrical or solar requirement")}
+        description={t("Reach us by WhatsApp or phone for product guidance and quotations.")}
         crumbs={[{ label: "Contact" }]}
       />
 
@@ -27,39 +29,39 @@ export default function ContactPage() {
         <div className="container-page grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
           <Reveal className="space-y-4">
             <div className="rounded-3xl bg-navy p-6 text-white shadow-lift sm:p-8">
-              <h2 className="text-lg font-700 text-white sm:text-xl">Fastest response</h2>
+              <h2 className="text-lg font-700 text-white sm:text-xl">{t("Fastest response")}</h2>
               <p className="mt-2 text-[13.5px] leading-relaxed text-white/70">
-                Contact us directly with the product and quantity for a quicker reply.
+                {t("Contact us directly with the product and quantity for a quicker reply.")}
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <a
-                  href={buildWhatsAppLink(generalInquiryMessage)}
+                  href={buildWhatsAppLink(generalInquiryMessage())}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-600 text-white transition hover:brightness-95"
                 >
                   <MessageCircle className="size-4.5" aria-hidden="true" />
-                  WhatsApp
+                  {t("WhatsApp")}
                 </a>
                 <a
                   href={buildTelLink()}
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/8 px-5 text-sm font-600 text-white transition hover:bg-white/15"
                 >
                   <Phone className="size-4" aria-hidden="true" />
-                  Call {site.contact.phonePrimary}
+                  {t("Call")} {site.contact.phonePrimary}
                 </a>
               </div>
               <dl className="mt-6 space-y-3.5 border-t border-white/10 pt-5 text-[13px]">
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.14em] text-solar">Sales email</dt>
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-solar">{t("Sales email")}</dt>
                   <dd className="mt-1 text-white/85">{site.contact.salesEmail}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.14em] text-solar">Hours</dt>
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-solar">{t("Hours")}</dt>
                   <dd className="mt-1 text-white/85">{site.contact.hours}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.14em] text-solar">Address</dt>
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-solar">{t("Address")}</dt>
                   <dd className="mt-1 text-white/85">
                     {site.contact.addressLine1}, {site.contact.addressLine2}
                   </dd>
@@ -72,17 +74,17 @@ export default function ContactPage() {
             <div className="overflow-hidden rounded-3xl border border-hairline bg-white">
               <div className="flex items-center gap-2 border-b border-hairline px-5 py-4">
                 <MapPin className="size-4 text-electric" aria-hidden="true" />
-                <p className="text-[13.5px] font-600 text-navy">Find our facility</p>
+                <p className="text-[13.5px] font-600 text-navy">{t("Find our facility")}</p>
               </div>
               {mapFailed ? (
                 <div className="flex flex-col items-center justify-center gap-2 px-6 py-12 text-center">
                   <p className="text-[13px] text-slate-muted">
-                    The map could not be loaded. Open our location directly instead.
+                    {t("The map could not be loaded. Open our location directly instead.")}
                   </p>
                 </div>
               ) : (
                 <iframe
-                  title="Company location map"
+                  title={t("Company location map")}
                   src={`https://maps.google.com/maps?q=${encodeURIComponent(
                     `${site.contact.addressLine1}, ${site.contact.addressLine2}`,
                   )}&z=13&output=embed`}
@@ -98,15 +100,14 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between gap-2 px-5 py-4 text-[13px] font-600 text-navy transition hover:bg-mist"
               >
-                Open in Google Maps
+                {t("Open in Google Maps")}
                 <ArrowRight className="size-4 text-electric" aria-hidden="true" />
               </a>
             </div>
 
             <p className="rounded-2xl border border-solar/40 bg-solar-50 px-4 py-3 text-[11.5px] leading-relaxed text-[#7a5d04]">
-              Contact details on this page are configurable placeholders. Update
-              <code className="font-600">src/config/site.ts</code> with verified company details
-              before launch.
+              {t("Contact details on this page are configurable placeholders. Update")}
+              <code className="font-600">src/config/site.ts</code> {t("with verified company details before launch.")}
             </p>
           </Reveal>
         </div>

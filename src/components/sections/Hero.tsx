@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { SmartImage } from "@/components/ui/smart-image";
 import { usePrefersReducedMotion } from "@/hooks/useInView";
 import { buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
+import { useT } from "@/i18n";
 
 const highlights = [
   { icon: Sun, label: "Solar Systems" },
@@ -13,6 +14,7 @@ const highlights = [
 ];
 
 export function Hero() {
+  const t = useT();
   const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
@@ -33,7 +35,7 @@ export function Hero() {
       >
         <SmartImage
           photo="heroSolarFacility"
-          alt="Illustrative photograph of a large-scale solar energy installation serving an industrial facility"
+          alt={t("Illustrative photograph of a large-scale solar energy installation serving an industrial facility")}
           priority
           sizes="100vw"
           wrapperClassName="h-[112%] w-full"
@@ -58,7 +60,7 @@ export function Hero() {
             <span className="rounded-full bg-solar px-2.5 py-1 text-[10px] font-700 tracking-[0.1em] text-navy uppercase">
               SMC
             </span>
-            Electrical &amp; Solar Energy Solutions
+            {t("Electrical & Solar Energy Solutions")}
           </motion.div>
 
           <motion.h1
@@ -68,9 +70,9 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 text-[2.35rem] font-700 leading-[1.04] text-white sm:text-6xl lg:text-[4.25rem]"
           >
-            Powering industry with{" "}
+            {t("Powering industry with")} {" "}
             <span className="relative whitespace-nowrap text-solar">
-              solar intelligence
+              {t("solar intelligence")}
               <svg
                 className="absolute -bottom-2 left-0 h-2.5 w-full text-solar/50"
                 viewBox="0 0 300 12"
@@ -89,9 +91,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="mt-7 max-w-xl text-[15.5px] leading-relaxed text-white/75 sm:text-lg"
           >
-            Furqan Electric &amp; Solar Energy System supplies solar inverters, VFD drives,
-            LED lighting and industrial electrical equipment — assembled and tested in-house
-            for projects that cannot afford downtime.
+            {t("Furqan Electric & Solar Energy System supplies solar inverters, VFD drives, LED lighting and industrial electrical equipment — assembled and tested in-house for projects that cannot afford downtime.")}
           </motion.p>
 
           <motion.div
@@ -104,21 +104,21 @@ export function Hero() {
               to="/products"
               className="group inline-flex h-13 items-center justify-center gap-2 rounded-full bg-solar px-7 text-[14.5px] font-700 text-navy shadow-[0_18px_40px_-20px_rgba(245,201,40,0.9)] transition hover:bg-white"
             >
-              Explore Products
+              {t("Explore Products")}
               <ArrowRight className="size-4.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
             <Link
               to="/contact"
               className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/8 px-7 text-[14.5px] font-600 text-white backdrop-blur-sm transition hover:bg-white/16"
             >
-              Contact Us
+              {t("Contact Us")}
             </Link>
             <a
               href={buildTelLink()}
               className="inline-flex h-13 items-center justify-center gap-2 px-2 text-[14px] font-600 text-white/80 transition hover:text-white sm:px-4"
             >
               <Phone className="size-4" aria-hidden="true" />
-              Talk to an engineer
+              {t("Talk to an engineer")}
             </a>
           </motion.div>
 
@@ -131,18 +131,18 @@ export function Hero() {
             {highlights.map(({ icon: Icon, label }) => (
               <li key={label} className="inline-flex items-center gap-2 text-[13px] font-500 text-white/70">
                 <Icon className="size-4 text-solar" aria-hidden="true" />
-                {label}
+                {t(label)}
               </li>
             ))}
             <li>
               <a
-                href={buildWhatsAppLink(generalInquiryMessage)}
+                href={buildWhatsAppLink(generalInquiryMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-[13px] font-600 text-[#5BE58B] transition hover:text-white"
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
-                WhatsApp us
+                {t("WhatsApp us")}
               </a>
             </li>
           </motion.ul>

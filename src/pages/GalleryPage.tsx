@@ -8,8 +8,10 @@ import { galleryCategories, galleryItems } from "@/data/company";
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 import { Maximize2 } from "lucide-react";
+import { useT } from "@/i18n";
 
 export default function GalleryPage() {
+  const t = useT();
   const [filter, setFilter] = useState("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -26,10 +28,10 @@ export default function GalleryPage() {
         path="/gallery"
       />
       <PageHeader
-        eyebrow="Gallery"
-        title="Illustrative views of electrical and solar work"
-        description="Licensed stock photography selected to show general electrical work, warehouse environments and solar installations."
-        crumbs={[{ label: "Gallery" }]}
+        eyebrow={t("Gallery")}
+        title={t("Illustrative views of electrical and solar work")}
+        description={t("Licensed stock photography selected to show general electrical work, warehouse environments and solar installations.")}
+        crumbs={[{ label: t("Gallery") }]}
       />
 
       <section className="bg-white py-14 sm:py-20">
@@ -51,7 +53,7 @@ export default function GalleryPage() {
                     : "border-navy/12 bg-white text-slate-muted hover:border-navy/25 hover:text-navy",
                 )}
               >
-                {category}
+                {t(category)}
               </button>
             ))}
           </div>
@@ -66,11 +68,11 @@ export default function GalleryPage() {
                     layout
                     onClick={() => setActiveIndex(index)}
                     className="group relative block w-full overflow-hidden rounded-2xl border border-hairline bg-mist text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2"
-                    aria-label={`Open ${item.title} in full screen`}
+                    aria-label={`${t("Open")} ${t(item.title)} ${t("in full screen")}`}
                   >
                     <SmartImage
                       photo={item.photo}
-                      alt={item.alt}
+                      alt={t(item.alt)}
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       wrapperClassName="aspect-[4/3]"
                       className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
@@ -80,9 +82,9 @@ export default function GalleryPage() {
                       <Maximize2 className="size-4" aria-hidden="true" />
                     </span>
                     <span className="absolute inset-x-0 bottom-0 p-4">
-                      <span className="block text-[13.5px] font-600 text-white">{item.title}</span>
+                      <span className="block text-[13.5px] font-600 text-white">{t(item.title)}</span>
                       <span className="block text-[10px] uppercase tracking-[0.14em] text-solar">
-                        {item.category}
+                        {t(item.category)}
                       </span>
                     </span>
                   </motion.button>
@@ -92,8 +94,7 @@ export default function GalleryPage() {
           </ul>
 
           <p className="mt-8 text-[11.5px] leading-relaxed text-slate-muted/80">
-            These licensed stock photographs are illustrative only. They do not depict Furqan
-            Electric's facility, staff, inventory, products or completed projects.
+            {t("These licensed stock photographs are illustrative only. They do not depict Furqan Electric's facility, staff, inventory, products or completed projects.")}
           </p>
         </div>
       </section>

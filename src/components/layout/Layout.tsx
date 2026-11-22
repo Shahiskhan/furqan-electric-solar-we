@@ -7,8 +7,10 @@ import { BackToTop } from "@/components/layout/BackToTop";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 
 export function Layout({ children }: { children: ReactNode }) {
+  const t = useT();
   useSmoothScroll();
   const progressRef = useScrollProgress();
   const { pathname } = useLocation();
@@ -17,7 +19,7 @@ export function Layout({ children }: { children: ReactNode }) {
     // Announce route changes to assistive technology.
     const region = document.getElementById("route-announcer");
     if (region) {
-      region.textContent = `${pathname} loaded`;
+        region.textContent = `${pathname} ${t("loaded")}`;
     }
   }, [pathname]);
 
@@ -30,7 +32,7 @@ export function Layout({ children }: { children: ReactNode }) {
           "focus:rounded-full focus:bg-navy focus:px-5 focus:py-2.5 focus:text-sm focus:font-600 focus:text-white",
         )}
       >
-        Skip to main content
+        {t("Skip to main content")}
       </a>
       <div
         ref={progressRef}

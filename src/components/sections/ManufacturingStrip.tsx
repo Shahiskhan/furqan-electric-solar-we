@@ -5,8 +5,10 @@ import { SectionTexture } from "@/components/ui/section-texture";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { capabilities, processSteps } from "@/data/company";
 import { getIcon } from "@/lib/icons";
+import { useT } from "@/i18n";
 
 export function ManufacturingStrip() {
+  const t = useT();
   return (
     <section
       className="relative overflow-hidden bg-navy py-20 text-white sm:py-24"
@@ -16,8 +18,8 @@ export function ManufacturingStrip() {
       <div className="container-page relative">
         <SectionHeading
           tone="dark"
-          eyebrow="In-House Manufacturing"
-          title={<span id="manufacturing-heading">Assembled, tested and documented before dispatch</span>}
+          eyebrow={t("In-House Manufacturing")}
+          title={<span id="manufacturing-heading">{t("Assembled, tested and documented before dispatch")}</span>}
           description="Our workshop handles assembly, wiring and functional testing for panels and selected luminaires — so quality is verified here, not assumed on site."
           action={
             <Link

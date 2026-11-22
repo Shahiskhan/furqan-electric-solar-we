@@ -4,8 +4,10 @@ import { Phone, MessageCircle, ArrowRight, Clock, Mail } from "lucide-react";
 import { site, announcement } from "@/config/site";
 import { buildMailLink, buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 
 export function AnnouncementBar() {
+  const t = useT();
   if (!announcement.enabled) return null;
 
   return (
@@ -13,7 +15,7 @@ export function AnnouncementBar() {
       <div className="container-page flex h-9 items-center justify-between gap-4 text-[11.5px] sm:h-10 sm:text-xs">
         <div className="flex min-w-0 items-center gap-2">
           <span className="size-1.5 shrink-0 animate-pulse rounded-full bg-solar" aria-hidden="true" />
-          <p className="truncate text-white/85">{announcement.text}</p>
+          <p className="truncate text-white/85">{t(announcement.text)}</p>
         </div>
         <div className="hidden items-center gap-5 sm:flex">
           <a
@@ -22,7 +24,7 @@ export function AnnouncementBar() {
           >
             <Phone className="size-3.5" aria-hidden="true" />
             <span className="hidden md:inline">{site.contact.phonePrimary}</span>
-            <span className="md:hidden">Call</span>
+            <span className="md:hidden">{t("Call")}</span>
           </a>
           <a
             href={buildMailLink()}
@@ -30,16 +32,16 @@ export function AnnouncementBar() {
           >
             <Mail className="size-3.5" aria-hidden="true" />
             <span className="hidden lg:inline">{site.contact.email}</span>
-            <span className="lg:hidden">Email</span>
+            <span className="lg:hidden">{t("Email")}</span>
           </a>
           <a
-            href={buildWhatsAppLink(generalInquiryMessage)}
+            href={buildWhatsAppLink(generalInquiryMessage())}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-600 text-solar transition hover:text-white"
           >
             <MessageCircle className="size-3.5" aria-hidden="true" />
-            WhatsApp
+            {t("WhatsApp")}
           </a>
         </div>
       </div>
@@ -48,6 +50,7 @@ export function AnnouncementBar() {
 }
 
 export function FloatingActions() {
+  const t = useT();
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -62,10 +65,10 @@ export function FloatingActions() {
       )}
     >
       <a
-        href={buildWhatsAppLink(generalInquiryMessage)}
+        href={buildWhatsAppLink(generalInquiryMessage())}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
+        aria-label={t("Chat with us on WhatsApp")}
         className="group grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/35 ring-1 ring-black/5 transition hover:scale-105 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:size-14"
       >
         <MessageCircle className="size-6 sm:size-7" aria-hidden="true" />
@@ -81,6 +84,7 @@ export function CtaBand({
   title?: string;
   description?: string;
 }) {
+  const t = useT();
   return (
     <section className="relative overflow-hidden bg-navy py-16 text-white sm:py-20">
       <div
@@ -92,13 +96,13 @@ export function CtaBand({
           <div className="max-w-2xl">
             <span className="eyebrow text-solar">
               <span className="size-1.5 rounded-full bg-solar" aria-hidden="true" />
-              Let&apos;s Talk
+              {t("Let's Talk")}
             </span>
             <h2 className="mt-4 text-3xl font-700 leading-[1.1] text-white sm:text-4xl">
-              {title}
+              {t(title)}
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/70 sm:text-base">
-              {description}
+              {t(description)}
             </p>
             <p className="mt-4 inline-flex items-center gap-2 text-xs text-white/55">
               <Clock className="size-3.5" aria-hidden="true" />
@@ -107,26 +111,26 @@ export function CtaBand({
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <a
-              href={buildWhatsAppLink(generalInquiryMessage)}
+              href={buildWhatsAppLink(generalInquiryMessage())}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 text-sm font-600 text-white transition hover:brightness-95"
             >
               <MessageCircle className="size-4.5" aria-hidden="true" />
-              WhatsApp Us
+              {t("WhatsApp Us")}
             </a>
             <a
               href={buildTelLink()}
               className="inline-flex h-13 items-center justify-center gap-2 rounded-full border-white/25 bg-white/10 px-7 text-sm font-600 text-white backdrop-blur-sm transition hover:bg-white/20"
             >
               <Phone className="size-4.5" aria-hidden="true" />
-              Call Now
+              {t("Call Now")}
             </a>
             <Link
               to="/contact"
               className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-600 text-navy transition hover:bg-mist"
             >
-              Request a Quote
+              {t("Request a Quote")}
               <ArrowRight className="size-4.5" aria-hidden="true" />
             </Link>
           </div>

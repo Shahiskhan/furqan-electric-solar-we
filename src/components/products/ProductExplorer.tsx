@@ -1,12 +1,14 @@
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
-import { categories, products, type CategoryId } from "@/data/products";
+import { categories, getCategoryById, products, type CategoryId } from "@/data/products";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 
 type Filter = CategoryId | "all";
 
 export function ProductExplorer({ initialCategory = "all" }: { initialCategory?: Filter }) {
+  const t = useT();
   const [category, setCategory] = useState<Filter>(initialCategory);
   const [query, setQuery] = useState("");
 
@@ -18,9 +20,12 @@ export function ProductExplorer({ initialCategory = "all" }: { initialCategory?:
       if (!q) return true;
       const haystack = [
         product.name,
+        t(product.name),
         product.model,
         product.shortDescription,
+        t(product.shortDescription),
         product.category,
+        t(getCategoryById(product.category)?.name ?? ""),
         ...product.features,
       ]
         .join(" ")
@@ -38,21 +43,21 @@ export function ProductExplorer({ initialCategory = "all" }: { initialCategory?:
             aria-hidden="true"
           />
           <label htmlFor="product-search" className="sr-only">
-            Search products
+            {t("Search products")}
           </label>
           <input
             id="product-search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name, model or feature"
+            placeholder={t("Search by name, model or feature")}
             className="h-11 w-full rounded-full border border-hairline bg-mist pr-10 pl-11 text-sm text-slate-ink outline-none transition placeholder:text-slate-muted/70 focus:border-electric focus:bg-white focus:ring-4 focus:ring-electric/12"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              aria-label="Clear search"
+              aria-label={t("Clear search")}
               className="absolute top-1/2 right-3 grid size-6 -translate-y-1/2 place-items-center rounded-full text-slate-muted transition hover:bg-white hover:text-navy"
             >
               <X className="size-3.5" aria-hidden="true" />
@@ -63,8 +68,7 @@ export function ProductExplorer({ initialCategory = "all" }: { initialCategory?:
         <div className="flex items-center gap-2 text-xs text-slate-muted">
           <SlidersHorizontal className="size-4" aria-hidden="true" />
           <span>
-            Showing <strong className="font-600 text-navy">{filtered.length}</strong> of{" "}
-            {products.length} products
+            {t("Showing")} <strong className="font-600 text-navy">{filtered.length}</strong> {t("of")} {products.length} {t("products")}
           </span>
         </div>
       </div>
@@ -84,7 +88,7 @@ export function ProductExplorer({ initialCategory = "all" }: { initialCategory?:
                   : "border-navy/12 bg-white text-slate-muted hover:border-navy/25 hover:text-navy",
               )}
             >
-              {item.shortName}
+              {t(item.shortName)}
             </button>
           ),
         )}
@@ -92,9 +96,9 @@ export function ProductExplorer({ initialCategory = "all" }: { initialCategory?:
 
       {filtered.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-navy/15 bg-mist/60 px-6 py-16 text-center">
-          <h3 className="text-lg font-700 text-navy">No products match your search</h3>
+          <h3 className="text-lg font-700 text-navy">{t("No products match your search")}</h3>
           <p className="mx-auto mt-2 max-w-sm text-sm text-slate-muted">
-            Try a different keyword, or clear the filters to view the full range.
+            {t("Try a different keyword, or clear the filters to view the full range.")}
           </p>
           <button
             type="button"
@@ -104,7 +108,7 @@ export function ProductExplorer({ initialCategory = "all" }: { initialCategory?:
             }}
             className="mt-5 inline-flex h-10 items-center rounded-full bg-navy px-5 text-[13px] font-600 text-white transition hover:bg-navy-700"
           >
-            Reset filters
+            {t("Reset filters")}
           </button>
         </div>
       ) : (

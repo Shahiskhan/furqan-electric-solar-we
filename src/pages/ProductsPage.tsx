@@ -7,10 +7,12 @@ import { ProductExplorer } from "@/components/products/ProductExplorer";
 import { CtaBand } from "@/components/layout/AnnouncementBar";
 import { categories, type CategoryId } from "@/data/products";
 import { buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
+import { useT } from "@/i18n";
 
 const validIds = new Set(categories.map((category) => category.id));
 
 export default function ProductsPage() {
+  const t = useT();
   const [searchParams] = useSearchParams();
   const param = searchParams.get("category");
   const initialCategory = param && validIds.has(param as CategoryId) ? (param as CategoryId) : "all";
@@ -30,9 +32,9 @@ export default function ProductsPage() {
         path="/products"
       />
       <PageHeader
-        eyebrow="Product Catalogue"
-        title="Equipment for solar, industrial and everyday electrical use"
-        description="Filter by category or search by name, model or feature. Specifications are illustrative — request a quote for confirmed data."
+        eyebrow={t("Product Catalogue")}
+        title={t("Equipment for solar, industrial and everyday electrical use")}
+        description={t("Filter by category or search by name, model or feature. Specifications are illustrative — request a quote for confirmed data.")}
         crumbs={[{ label: "Products" }]}
       />
 
@@ -41,30 +43,30 @@ export default function ProductsPage() {
           <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-xl font-700 text-navy sm:text-2xl">
-                {activeCategory ? activeCategory.name : "All Product Categories"}
+                {activeCategory ? t(activeCategory.name) : t("All Product Categories")}
               </h2>
               <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-slate-muted">
                 {activeCategory
-                  ? activeCategory.description
-                  : "Six categories spanning solar energy systems, drive technology, lighting and industrial electrical equipment."}
+                  ? t(activeCategory.description)
+                  : t("Six categories spanning solar energy systems, drive technology, lighting and industrial electrical equipment.")}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
               <a
-                href={buildWhatsAppLink(generalInquiryMessage)}
+                href={buildWhatsAppLink(generalInquiryMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-10 items-center gap-2 rounded-full bg-[#25D366] px-4 text-[12.5px] font-600 text-white transition hover:brightness-95"
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
-                Ask on WhatsApp
+                {t("Ask on WhatsApp")}
               </a>
               <a
                 href={buildTelLink()}
                 className="inline-flex h-10 items-center gap-2 rounded-full border border-navy/15 px-4 text-[12.5px] font-600 text-navy transition hover:bg-mist"
               >
                 <Phone className="size-4" aria-hidden="true" />
-                Call sales
+                {t("Call sales")}
               </a>
             </div>
           </div>
@@ -73,13 +75,13 @@ export default function ProductsPage() {
 
           <div className="mt-16 flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-hairline bg-mist px-6 py-6 text-center">
             <p className="text-[13.5px] text-slate-muted">
-              Looking for a specific model or brand not listed here?
+              {t("Looking for a specific model or brand not listed here?")}
             </p>
             <Link
               to="/contact"
               className="inline-flex items-center gap-1.5 text-[13px] font-600 text-electric-600 transition hover:text-navy"
             >
-              Send us the details
+              {t("Send us the details")}
               <ArrowRight className="size-3.5" aria-hidden="true" />
             </Link>
           </div>

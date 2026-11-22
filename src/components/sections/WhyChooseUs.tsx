@@ -4,16 +4,18 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { values } from "@/data/company";
 import { getIcon } from "@/lib/icons";
+import { useT } from "@/i18n";
 
 export function WhyChooseUs({ limit = 6 }: { limit?: number }) {
+  const t = useT();
   const shown = values.slice(0, limit);
 
   return (
     <section className="bg-white py-20 sm:py-24" aria-labelledby="why-heading">
       <div className="container-page">
         <SectionHeading
-          eyebrow="Why Choose Us"
-          title={<span id="why-heading">Reliability that shows up in the details</span>}
+          eyebrow={t("Why Choose Us")}
+          title={<span id="why-heading">{t("Reliability that shows up in the details")}</span>}
           description="Clients stay with us because the equipment is right the first time, and there is someone technical on the line when questions come up."
         />
 

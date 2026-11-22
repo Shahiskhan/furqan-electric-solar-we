@@ -2,6 +2,7 @@ import { useState, type ImgHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 import { ImageOff } from "lucide-react";
 import { photos, photoRatio, photoSrcSet, photoWebp, type PhotoKey } from "@/data/photos";
+import { useT } from "@/i18n";
 
 interface CommonProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt" | "width" | "height"> {
   alt: string;
@@ -32,6 +33,7 @@ type SmartImageProps = PhotoProps | SrcProps;
  * with a full `srcSet`; otherwise it renders a plain `<img>`.
  */
 export function SmartImage(props: SmartImageProps) {
+  const t = useT();
   const { alt, className, wrapperClassName, priority = false, sizes, ...rest } = props;
   const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
 
@@ -97,7 +99,7 @@ export function SmartImage(props: SmartImageProps) {
         >
           <ImageOff className="size-6" aria-hidden="true" />
           <span className="text-[11px] font-600 tracking-wide uppercase">
-            Image unavailable
+            {t("Image unavailable")}
           </span>
         </span>
       )}

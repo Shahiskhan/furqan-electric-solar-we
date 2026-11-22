@@ -1,9 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
+import { useT } from "@/i18n";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
 export function BackToTop() {
+  const t = useT();
   const [visible, setVisible] = useState(false);
   const { pathname } = useLocation();
 
@@ -36,7 +38,7 @@ export function BackToTop() {
               event.preventDefault();
               scrollToTop();
             }}
-            aria-label="Back to top"
+            aria-label={t("Back to top")}
             className="grid size-11 place-items-center rounded-full bg-navy text-white shadow-lg shadow-navy/25 transition-colors hover:bg-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2"
           >
             <ArrowUp className="size-5" aria-hidden="true" />

@@ -4,9 +4,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import type { Product } from "@/data/products";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 
 /** Embla-powered product slider with keyboard and button controls. */
 export function ProductCarousel({ products }: { products: Product[] }) {
+  const t = useT();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     loop: false,
@@ -49,14 +51,14 @@ export function ProductCarousel({ products }: { products: Product[] }) {
 
       <div className="mt-7 flex items-center justify-between gap-4">
         <p className="text-xs text-slate-muted">
-          Swipe or use the arrows to browse featured products.
+          {t("Swipe or use the arrows to browse featured products.")}
         </p>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => emblaApi?.scrollPrev()}
             disabled={!canPrev}
-            aria-label="Previous products"
+            aria-label={t("Previous products")}
             className={cn(
               "grid size-10 place-items-center rounded-full border border-navy/15 text-navy transition",
               "hover:border-navy/30 hover:bg-mist disabled:cursor-not-allowed disabled:opacity-35",
@@ -68,7 +70,7 @@ export function ProductCarousel({ products }: { products: Product[] }) {
             type="button"
             onClick={() => emblaApi?.scrollNext()}
             disabled={!canNext}
-            aria-label="Next products"
+            aria-label={t("Next products")}
             className={cn(
               "grid size-10 place-items-center rounded-full border border-navy/15 text-navy transition",
               "hover:border-navy/30 hover:bg-mist disabled:cursor-not-allowed disabled:opacity-35",

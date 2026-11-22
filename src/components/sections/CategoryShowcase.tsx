@@ -4,13 +4,15 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { CategoryCard } from "@/components/products/CategoryCard";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { categories } from "@/data/products";
+import { useT } from "@/i18n";
 
 export function CategoryShowcase() {
+  const t = useT();
   return (
     <section className="bg-white py-20 sm:py-24" aria-labelledby="categories-heading">
       <div className="container-page">
         <SectionHeading
-          eyebrow="What We Supply"
+          eyebrow={t("What We Supply")}
           title={
             <span id="categories-heading">
               A complete electrical and solar product range

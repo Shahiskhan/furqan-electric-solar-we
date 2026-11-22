@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/motion/Reveal";
+import { useT } from "@/i18n";
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -21,6 +22,7 @@ export function SectionHeading({
   className,
   action,
 }: SectionHeadingProps) {
+  const t = useT();
   const isCenter = align === "center";
 
   return (
@@ -41,7 +43,7 @@ export function SectionHeading({
               )}
               aria-hidden="true"
             />
-            {eyebrow}
+            {t(eyebrow)}
           </span>
         )}
         <h2
@@ -50,7 +52,7 @@ export function SectionHeading({
             tone === "dark" && "text-white",
           )}
         >
-          {title}
+          {typeof title === "string" ? t(title) : title}
         </h2>
         {description && (
           <p
@@ -59,7 +61,7 @@ export function SectionHeading({
               tone === "dark" && "text-white/70",
             )}
           >
-            {description}
+              {typeof description === "string" ? t(description) : description}
           </p>
         )}
       </Reveal>

@@ -3,8 +3,10 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/motion/Reveal";
 import { site } from "@/config/site";
 import { buildMailLink, buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
+import { useT } from "@/i18n";
 
 export function ContactInfo() {
+  const t = useT();
   const items = [
     {
       icon: MapPin,
@@ -37,18 +39,18 @@ export function ContactInfo() {
       <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
         <Reveal>
           <SectionHeading
-            eyebrow="Get in Touch"
-            title={<span id="contact-info-heading">Talk to our team directly</span>}
-            description="Send your requirement, drawings or load list and we will respond with a recommendation and pricing."
+            eyebrow={t("Get in Touch")}
+            title={<span id="contact-info-heading">{t("Talk to our team directly")}</span>}
+            description={t("Send your requirement, drawings or load list and we will respond with a recommendation and pricing.")}
           />
           <a
-            href={buildWhatsAppLink(generalInquiryMessage)}
+            href={buildWhatsAppLink(generalInquiryMessage())}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-600 text-white transition hover:brightness-95"
           >
             <MessageCircle className="size-4.5" aria-hidden="true" />
-            Start a WhatsApp conversation
+            {t("Start a WhatsApp conversation")}
           </a>
         </Reveal>
 
@@ -61,7 +63,7 @@ export function ContactInfo() {
                     <Icon className="size-4" aria-hidden="true" />
                   </span>
                   <p className="mt-3.5 text-[11px] font-600 uppercase tracking-[0.14em] text-slate-muted">
-                    {label}
+                    {t(label)}
                   </p>
                   {href ? (
                     <a
@@ -84,7 +86,7 @@ export function ContactInfo() {
             rel="noopener noreferrer"
             className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-600 text-electric-600 transition hover:text-navy"
           >
-            View on map
+            {t("View on map")}
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </a>
         </Reveal>

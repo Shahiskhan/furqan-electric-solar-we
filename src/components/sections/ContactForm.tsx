@@ -5,6 +5,7 @@ import { FormField, FormItem, FormLabel, FormMessage, useZodForm } from "@/compo
 import { site } from "@/config/site";
 import { buildMailLink, buildTelLink, buildWhatsAppLink } from "@/lib/contact";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 
 export const contactSchema = z.object({
   name: z.string().min(2, "Please enter your full name.").max(80),
@@ -39,6 +40,7 @@ const inputClasses =
   "h-11 w-full rounded-xl border border-hairline bg-mist px-4 text-sm text-slate-ink outline-none transition placeholder:text-slate-muted/60 focus:border-electric focus:bg-white focus:ring-4 focus:ring-electric/10 aria-[invalid=true]:border-red-400 aria-[invalid=true]:bg-red-50/40";
 
 export function ContactForm() {
+  const t = useT();
   const [status, setStatus] = useState<"idle" | "valid" | "sending">("idle");
   const [submitted, setSubmitted] = useState<ContactFormValues | null>(null);
 
@@ -68,19 +70,19 @@ export function ContactForm() {
 
   const composedMessage = submitted
     ? [
-      `New enquiry via website`,
+      t("New enquiry via website"),
       `Name: ${submitted.name}`,
-      `Phone: ${submitted.phone}`,
-      submitted.email ? `Email: ${submitted.email}` : "",
-      submitted.company ? `Company: ${submitted.company}` : "",
-      `Interest: ${submitted.interest}`,
-      `Requirement: ${submitted.message}`,
+      `${t("Phone")}: ${submitted.phone}`,
+      submitted.email ? `${t("Email")}: ${submitted.email}` : "",
+      submitted.company ? `${t("Company")}: ${submitted.company}` : "",
+      `${t("Interest")}: ${t(submitted.interest)}`,
+      `${t("Requirement")}: ${submitted.message}`,
     ]
       .filter(Boolean)
       .join("\n")
     : "";
 
-  const whatsappHref = buildWhatsAppLink(composedMessage || "Hello, I would like a quotation.");
+  const whatsappHref = buildWhatsAppLink(composedMessage || (document.documentElement.lang === "ur" ? "السلام علیکم، مجھے قیمت کی پیشکش درکار ہے۔" : "Hello, I would like a quotation."));
   const mailHref = buildMailLink(
     site.contact.salesEmail,
     submitted ? `Website enquiry — ${submitted.interest}` : "Website enquiry",
@@ -89,10 +91,9 @@ export function ContactForm() {
   return (
     <div className="rounded-3xl border border-hairline bg-white p-6 shadow-lift sm:p-8">
       <div className="mb-6">
-        <h2 className="text-xl font-700 text-navy sm:text-2xl">Send your requirement</h2>
+        <h2 className="text-xl font-700 text-navy sm:text-2xl">{t("Send your requirement")}</h2>
         <p className="mt-2 text-[13.5px] leading-relaxed text-slate-muted">
-          Complete the form and we will prepare a WhatsApp or email enquiry for you. Nothing is
-          stored on this website — your message goes directly to our team.
+          {t("Complete the form and we will prepare a WhatsApp or email enquiry for you. Nothing is stored on this website — your message goes directly to our team.")}
         </p>
       </div>
 
@@ -100,11 +101,10 @@ export function ContactForm() {
         <div className="rounded-2xl border border-[#bfe6cf] bg-[#f1fbf5] p-5">
           <p className="flex items-center gap-2 text-[14px] font-700 text-[#0f7a45]">
             <Mail className="size-4.5" aria-hidden="true" />
-            Your enquiry is ready to send
+            {t("Your enquiry is ready to send")}
           </p>
           <p className="mt-2 text-[13px] leading-relaxed text-[#22663f]">
-            Choose WhatsApp for the fastest response, or send the same details by email. Our team
-            replies during {site.contact.hours}.
+            {t("Choose WhatsApp for the fastest response, or send the same details by email. Our team replies during")} {site.contact.hours}.
           </p>
           <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
             <a
@@ -114,14 +114,14 @@ export function ContactForm() {
               className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] text-[13px] font-600 text-white transition hover:brightness-95"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
-              Send on WhatsApp
+              {t("Send on WhatsApp")}
             </a>
             <a
               href={mailHref}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-navy text-[13px] font-600 text-white transition hover:bg-navy-700"
             >
               <Mail className="size-4" aria-hidden="true" />
-              Send by Email
+              {t("Send by Email")}
             </a>
           </div>
           <button
@@ -132,7 +132,7 @@ export function ContactForm() {
             }}
             className="mt-4 text-[12px] font-600 text-navy/60 underline-offset-4 transition hover:text-navy hover:underline"
           >
-            Submit another enquiry
+            {t("Submit another enquiry")}
           </button>
         </div>
       ) : (
@@ -140,12 +140,12 @@ export function ContactForm() {
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField error={errors.name?.message}>
               <FormItem>
-                <FormLabel htmlFor="name">Full name *</FormLabel>
+                <FormLabel htmlFor="name">{t("Full name *")}</FormLabel>
                 <input
                   id="name"
                   autoComplete="name"
                   aria-invalid={!!errors.name}
-                  placeholder="Your name"
+                  placeholder={t("Your name")}
                   className={inputClasses}
                   {...register("name")}
                 />
@@ -155,7 +155,7 @@ export function ContactForm() {
 
             <FormField error={errors.phone?.message}>
               <FormItem>
-                <FormLabel htmlFor="phone">Phone / WhatsApp *</FormLabel>
+                <FormLabel htmlFor="phone">{t("Phone / WhatsApp *")}</FormLabel>
                 <input
                   id="phone"
                   type="tel"
@@ -171,7 +171,7 @@ export function ContactForm() {
 
             <FormField error={errors.email?.message}>
               <FormItem>
-                <FormLabel htmlFor="email">Email *</FormLabel>
+                <FormLabel htmlFor="email">{t("Email *")}</FormLabel>
                 <input
                   id="email"
                   type="email"
@@ -187,11 +187,11 @@ export function ContactForm() {
 
             <FormField error={errors.company?.message}>
               <FormItem>
-                <FormLabel htmlFor="company">Company (optional)</FormLabel>
+                <FormLabel htmlFor="company">{t("Company (optional)")}</FormLabel>
                 <input
                   id="company"
                   autoComplete="organization"
-                  placeholder="Company name"
+                  placeholder={t("Company name")}
                   className={inputClasses}
                   {...register("company")}
                 />
@@ -202,7 +202,7 @@ export function ContactForm() {
 
           <FormField error={errors.interest?.message}>
             <FormItem>
-              <FormLabel htmlFor="interest">I am interested in *</FormLabel>
+              <FormLabel htmlFor="interest">{t("I am interested in *")}</FormLabel>
               <select
                 id="interest"
                 aria-invalid={!!errors.interest}
@@ -211,11 +211,11 @@ export function ContactForm() {
                 {...register("interest")}
               >
                 <option value="" disabled>
-                  Select a category
+                  {t("Select a category")}
                 </option>
                 {interests.map((interest) => (
                   <option key={interest} value={interest}>
-                    {interest}
+                    {t(interest)}
                   </option>
                 ))}
               </select>
@@ -225,12 +225,12 @@ export function ContactForm() {
 
           <FormField error={errors.message?.message}>
             <FormItem>
-              <FormLabel htmlFor="message">Your requirement *</FormLabel>
+              <FormLabel htmlFor="message">{t("Your requirement *")}</FormLabel>
               <textarea
                 id="message"
                 rows={5}
                 aria-invalid={!!errors.message}
-                placeholder="Tell us about the load, quantity, site location and timeline."
+                placeholder={t("Tell us about the load, quantity, site location and timeline.")}
                 className={cn(inputClasses, "h-auto resize-y py-3 leading-relaxed")}
                 {...register("message")}
               />
@@ -246,31 +246,31 @@ export function ContactForm() {
             {status === "sending" ? (
               <>
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                Preparing your enquiry…
+                {t("Preparing your enquiry…")}
               </>
             ) : (
               <>
                 <Send className="size-4" aria-hidden="true" />
-                Prepare enquiry
+                {t("Prepare enquiry")}
               </>
             )}
           </button>
 
           <p className="text-center text-[11.5px] leading-relaxed text-slate-muted">
-            By submitting you agree to be contacted about your enquiry. We never share your details.
+            {t("By submitting you agree to be contacted about your enquiry. We never share your details.")}
           </p>
         </form>
       )}
 
       <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-hairline pt-5">
-        <span className="text-[12px] text-slate-muted">Prefer to talk?</span>
+        <span className="text-[12px] text-slate-muted">{t("Prefer to talk?")}</span>
         <a
-          href={buildWhatsAppLink("Hello, I would like to discuss an electrical / solar requirement.")}
+          href={buildWhatsAppLink(document.documentElement.lang === "ur" ? "السلام علیکم، مجھے سولر یا برقی ضرورت پر بات کرنی ہے۔" : "Hello, I would like to discuss an electrical / solar requirement.")}
           target="_blank"
           rel="noopener noreferrer"
           className="text-[12px] font-600 text-[#128C4B] transition hover:underline"
         >
-          WhatsApp
+          {t("WhatsApp")}
         </a>
         <span className="text-slate-muted">·</span>
         <a

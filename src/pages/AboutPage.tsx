@@ -8,6 +8,7 @@ import { SmartImage } from "@/components/ui/smart-image";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { processSteps } from "@/data/company";
 import { site } from "@/config/site";
+import { useT } from "@/i18n";
 
 const pillars = [
   {
@@ -41,6 +42,7 @@ const capabilityStages = [
 ];
 
 export default function AboutPage() {
+  const t = useT();
   return (
     <>
       <Seo
@@ -49,10 +51,10 @@ export default function AboutPage() {
         path="/about"
       />
       <PageHeader
-        eyebrow="Our Company"
-        title="Electrical and solar expertise, under one roof"
+        eyebrow={t("Our Company")}
+        title={t("Electrical and solar expertise, under one roof")}
         description={site.legalName}
-        crumbs={[{ label: "About Us" }]}
+        crumbs={[{ label: t("About Us") }]}
       />
 
       <section className="bg-white py-20 sm:py-24">
@@ -60,32 +62,27 @@ export default function AboutPage() {
           <Reveal>
             <span className="eyebrow">
               <span className="size-1.5 rounded-full bg-electric" aria-hidden="true" />
-              Who We Are
+              {t("Who We Are")}
             </span>
             <h2 className="mt-4 text-[1.75rem] font-700 leading-[1.12] sm:text-4xl">
-              Built for projects where the equipment has to work
+              {t("Built for projects where the equipment has to work")}
             </h2>
             <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-slate-muted">
               <p>
-                {site.name} (SMC) Private Limited began as an electrical supply business and grew
-                into a full-range supplier of solar energy systems, inverters, VFD drives, LED
-                lighting and industrial electrical equipment.
+                {t("Furqan Electric & Solar Energy System began as an electrical supply business and grew into a full-range supplier of solar systems, inverters, VFD drives, LED lighting and industrial electrical equipment.")}
               </p>
               <p>
-                Over time the focus shifted from simply moving stock to solving problems: helping
-                clients size systems correctly, assembling panels in-house and testing equipment
-                before it leaves our facility.
+                {t("Over time, our focus shifted from simply supplying stock to solving problems: helping clients size systems correctly, assembling panels in-house and testing equipment before it leaves our facility.")}
               </p>
               <p>
-                Today we work with contractors, manufacturers, facility teams and homeowners across
-                Pakistan. Our role is technical partner as much as supplier.
+                {t("Today we work with contractors, manufacturers, facility teams and homeowners across Pakistan. We are a technical partner as much as a supplier.")}
               </p>
             </div>
             <Link
               to="/manufacturing"
               className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-navy px-6 text-[13.5px] font-600 text-white transition hover:bg-navy-700"
             >
-              See our manufacturing capability
+              {t("See our manufacturing capability")}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </Reveal>
@@ -94,7 +91,7 @@ export default function AboutPage() {
             <div className="overflow-hidden rounded-3xl border border-hairline shadow-soft">
               <SmartImage
                 photo="assemblyBench"
-                alt="Illustrative close-up photograph of hands working on an electronics circuit board"
+                alt={t("Illustrative close-up photograph of hands working on an electronics circuit board")}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 wrapperClassName="aspect-[16/11]"
               />
@@ -103,7 +100,7 @@ export default function AboutPage() {
               <div className="overflow-hidden rounded-2xl border border-hairline">
                 <SmartImage
                   photo="solarInstallation"
-                  alt="Illustrative photograph of a ground-mounted solar array"
+                  alt={t("Illustrative photograph of a ground-mounted solar array")}
                   sizes="(min-width: 1024px) 25vw, 50vw"
                   wrapperClassName="aspect-square"
                 />
@@ -111,7 +108,7 @@ export default function AboutPage() {
               <div className="overflow-hidden rounded-2xl border border-hairline">
                 <SmartImage
                   photo="warehouse"
-                  alt="Illustrative photograph of organized warehouse shelving"
+                  alt={t("Illustrative photograph of organized warehouse shelving")}
                   sizes="(min-width: 1024px) 25vw, 50vw"
                   wrapperClassName="aspect-square"
                 />
@@ -128,9 +125,9 @@ export default function AboutPage() {
       <section className="bg-mist py-20 sm:py-24" aria-labelledby="pillars-heading">
         <div className="container-page">
           <SectionHeading
-            eyebrow="What Drives Us"
-            title={<span id="pillars-heading">Principles that shape how we work</span>}
-            description="These are the four ideas our team returns to on every project."
+            eyebrow={t("What Drives Us")}
+            title={<span id="pillars-heading">{t("Principles that shape how we work")}</span>}
+            description={t("These are the four ideas our team returns to on every project.")}
           />
           <Stagger className="mt-12 grid gap-4 sm:grid-cols-2">
             {pillars.map(({ icon: Icon, title, text }) => (
@@ -139,8 +136,8 @@ export default function AboutPage() {
                   <span className="grid size-11 place-items-center rounded-xl bg-navy text-solar">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 text-[16px] font-700 text-navy">{title}</h3>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-slate-muted">{text}</p>
+                  <h3 className="mt-5 text-[16px] font-700 text-navy">{t(title)}</h3>
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-slate-muted">{t(text)}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -151,8 +148,8 @@ export default function AboutPage() {
       <section className="bg-white py-20 sm:py-24" aria-labelledby="timeline-heading">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Our Capabilities"
-            title={<span id="timeline-heading">Support across electrical and solar projects</span>}
+            eyebrow={t("Our Capabilities")}
+            title={<span id="timeline-heading">{t("Support across electrical and solar projects")}</span>}
           />
           <Reveal className="mt-12">
             <ol className="relative space-y-0 border-l border-hairline pl-8">
@@ -162,8 +159,8 @@ export default function AboutPage() {
                     aria-hidden="true"
                     className="absolute -left-[2.15rem] top-1 grid size-4 place-items-center rounded-full border-2 border-electric bg-white"
                   />
-                  <p className="font-display text-sm font-700 text-electric-600">{item.label}</p>
-                  <p className="mt-1 text-[14.5px] leading-relaxed text-slate-ink">{item.text}</p>
+                  <p className="font-display text-sm font-700 text-electric-600">{t(item.label)}</p>
+                  <p className="mt-1 text-[14.5px] leading-relaxed text-slate-ink">{t(item.text)}</p>
                 </li>
               ))}
             </ol>
@@ -174,17 +171,17 @@ export default function AboutPage() {
       <section className="bg-mist py-20 sm:py-24" aria-labelledby="process-heading">
         <div className="container-page">
           <SectionHeading
-            eyebrow="How We Work"
-            title={<span id="process-heading">A clear path from inquiry to delivery</span>}
+            eyebrow={t("How We Work")}
+            title={<span id="process-heading">{t("A clear path from inquiry to delivery")}</span>}
           />
           <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step) => (
               <StaggerItem key={step.step} className="h-full">
                 <div className="h-full rounded-2xl border border-hairline bg-white p-6">
                   <span className="font-display text-2xl font-700 text-navy/20">{step.step}</span>
-                  <h3 className="mt-2 text-[15px] font-700 text-navy">{step.title}</h3>
+                  <h3 className="mt-2 text-[15px] font-700 text-navy">{t(step.title)}</h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-slate-muted">
-                    {step.description}
+                    {t(step.description)}
                   </p>
                 </div>
               </StaggerItem>

@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { Activity, Lightbulb, Plug, Sun } from "lucide-react";
+import { useT } from "@/i18n";
 
 export function StatsStrip() {
+  const t = useT();
   const ranges = [
     { icon: Sun, label: "Solar systems", category: "solar-inverters" },
     { icon: Activity, label: "Motor control", category: "vfd-drives" },
@@ -10,7 +12,7 @@ export function StatsStrip() {
   ] as const;
 
   return (
-    <section aria-label="Core product ranges" className="relative z-10 bg-white">
+    <section aria-label={t("Core product ranges")} className="relative z-10 bg-white">
       <div className="container-page -mt-8 sm:-mt-10">
         <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline shadow-lift lg:grid-cols-4">
           {ranges.map(({ icon: Icon, label, category }) => (
@@ -24,10 +26,10 @@ export function StatsStrip() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[12.5px] font-600 leading-snug text-navy sm:text-[13.5px]">
-                    {label}
+                    {t(label)}
                   </span>
                   <span className="mt-0.5 block text-[10px] font-500 text-slate-muted sm:text-[11px]">
-                    Explore range
+                    {t("Explore range")}
                   </span>
                 </span>
               </Link>

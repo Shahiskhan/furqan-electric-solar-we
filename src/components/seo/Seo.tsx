@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { site } from "@/config/site";
+import { useLanguage, useT } from "@/i18n";
 
 interface SeoProps {
   title?: string;
@@ -43,16 +44,21 @@ export function Seo({
   type = "website",
   noIndex = false,
 }: SeoProps) {
+  const { language } = useLanguage();
+  const t = useT();
   const { pathname } = useLocation();
-  const pageTitle = title
-    ? `${title} | ${site.shortName}`
-    : `${site.shortName} — Solar Inverters, VFD Drives & Electrical Products`;
+  const productTitle = title?.match(/^(.+) — Model (.+)$/);
+  const translatedTitle = productTitle
+    ? `${t(productTitle[1])} — ${t("Model")} ${productTitle[2]}`
+    : title ? t(title) : t("Furqan Electric — Solar Inverters, VFD Drives & Electrical Products");
+  const translatedDescription = t(description);
+  const pageTitle = title ? `${translatedTitle} | ${site.shortName}` : translatedTitle;
   const url = `${site.url}${path ?? pathname}`;
   const absoluteImage = image.startsWith("http") ? image : `${site.url}${image}`;
 
   useEffect(() => {
     document.title = pageTitle;
-    upsertMeta("name", "description", description);
+    upsertMeta("name", "description", translatedDescription);
     upsertMeta(
       "name",
       "robots",
@@ -61,16 +67,20 @@ export function Seo({
     upsertMeta("property", "og:type", type);
     upsertMeta("property", "og:site_name", site.legalName);
     upsertMeta("property", "og:title", pageTitle);
-    upsertMeta("property", "og:description", description);
+    upsertMeta("property", "og:description", translatedDescription);
     upsertMeta("property", "og:url", url);
     upsertMeta("property", "og:image", absoluteImage);
-    upsertMeta("property", "og:locale", "en_PK");
+    upsertMeta("property", "og:locale", language === "ur" ? "ur_PK" : "en_PK");
+    upsertMeta("property", "og:locale:alternate", language === "ur" ? "en_PK" : "ur_PK");
+    let languageMeta = document.head.querySelector<HTMLMetaElement>('meta[name="content-language"]');
+    if (!languageMeta) { languageMeta = document.createElement("meta"); languageMeta.name = "content-language"; document.head.appendChild(languageMeta); }
+    languageMeta.content = language === "ur" ? "ur-PK" : "en-PK";
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", pageTitle);
     upsertMeta("name", "twitter:description", description);
     upsertMeta("name", "twitter:image", absoluteImage);
     upsertLink("canonical", url);
-  }, [pageTitle, description, noIndex, type, url, absoluteImage]);
+  }, [pageTitle, translatedDescription, noIndex, type, url, absoluteImage, language]);
 
   return null;
 }

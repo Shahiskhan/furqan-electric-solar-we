@@ -3,6 +3,7 @@ import { useForm, type DefaultValues, type FieldValues } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { useT } from "@/i18n";
 
 /**
  * Minimal shadcn/ui-style form primitives so the contact form has accessible,
@@ -32,12 +33,13 @@ export function FormLabel({ htmlFor, children }: { htmlFor: string; children: Re
 }
 
 export function FormMessage() {
+  const t = useT();
   const error = useContext(FormFieldContext)?.error;
   if (!error) return null;
   return (
     <p className="flex items-start gap-1.5 text-[12px] font-500 text-red-600" aria-live="polite">
       <AlertCircle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-      {error}
+      {t(error)}
     </p>
   );
 }

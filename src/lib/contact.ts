@@ -15,8 +15,10 @@ export function buildMailLink(email: string = site.contact.email, subject?: stri
 }
 
 export const productInquiryMessage = (productName: string, model?: string) =>
-  `Hello Furqan Electric & Solar, I would like to request a quote for ${productName}${model ? ` (Model: ${model})` : ""
-  }. Please share pricing and availability.`;
+  document.documentElement.lang === "ur"
+    ? `السلام علیکم فرقان الیکٹرک اینڈ سولر، مجھے ${productName}${model ? ` (ماڈل: ${model})` : ""} کی قیمت اور دستیابی معلوم کرنی ہے۔ براہِ کرم رہنمائی فرمائیں۔`
+    : `Hello Furqan Electric & Solar, I would like to request a quote for ${productName}${model ? ` (Model: ${model})` : ""}. Please share pricing and availability.`;
 
-export const generalInquiryMessage =
-  "Hello Furqan Electric & Solar, I would like to discuss a solar / electrical requirement. Please get in touch.";
+export const generalInquiryMessage = () => document.documentElement.lang === "ur"
+  ? "السلام علیکم فرقان الیکٹرک اینڈ سولر، مجھے سولر یا برقی آلات کے بارے میں معلومات درکار ہیں۔ براہِ کرم رابطہ کریں۔"
+  : "Hello Furqan Electric & Solar, I would like to discuss a solar / electrical requirement. Please get in touch.";

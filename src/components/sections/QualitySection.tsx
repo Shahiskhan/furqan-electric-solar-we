@@ -1,5 +1,6 @@
 import { ShieldCheck, ClipboardCheck, Gauge, FileCheck2, PackageCheck, ThermometerSun } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
+import { useT } from "@/i18n";
 
 const checks = [
   {
@@ -35,6 +36,7 @@ const checks = [
 ];
 
 export function QualitySection() {
+  const t = useT();
   return (
     <section className="relative overflow-hidden bg-mist py-20 sm:py-24" aria-labelledby="quality-heading">
       <div aria-hidden="true" className="absolute inset-0 dot-grid opacity-40" />
@@ -42,22 +44,21 @@ export function QualitySection() {
         <Reveal>
           <span className="eyebrow">
             <span className="size-1.5 rounded-full bg-electric" aria-hidden="true" />
-            Quality &amp; Reliability
+            {t("Quality & Reliability")}
           </span>
           <h2
             id="quality-heading"
             className="mt-4 text-[1.75rem] font-700 leading-[1.12] sm:text-4xl lg:text-[2.6rem]"
           >
-            Quality is a process, not a sticker
+            {t("Quality is a process, not a sticker")}
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-slate-muted">
-            Every unit we assemble moves through a documented check sequence. If something is
-            not right, it is caught in our workshop — not during a shutdown on your site.
+            {t("Every unit we assemble moves through a documented check sequence. If something is not right, it is caught in our workshop before it causes downtime at your site.")}
           </p>
           <div className="mt-8 rounded-2xl border border-hairline bg-white p-6 shadow-soft">
             <p className="font-display text-3xl font-700 text-navy">6 stages</p>
             <p className="mt-1 text-[13px] text-slate-muted">
-              of checks from incoming components to dispatch review.
+              {t("of checks from incoming components to dispatch review.")}
             </p>
           </div>
         </Reveal>
@@ -73,8 +74,8 @@ export function QualitySection() {
                   0{i + 1}
                 </span>
                 <Icon className="size-5 text-electric" aria-hidden="true" />
-                <h3 className="mt-3.5 text-[14.5px] font-700 text-navy">{title}</h3>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-muted">{text}</p>
+                <h3 className="mt-3.5 text-[14.5px] font-700 text-navy">{t(title)}</h3>
+                <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-muted">{t(text)}</p>
               </li>
             ))}
           </ul>
