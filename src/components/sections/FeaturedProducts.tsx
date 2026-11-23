@@ -12,8 +12,8 @@ export function FeaturedProducts() {
       <div className="container-page">
         <SectionHeading
           eyebrow={t("Featured Products")}
-          title={<span id="featured-heading">{t("Equipment our customers ask for most")}</span>}
-          description="Selected lines for solar installations, motor control and lighting projects. Specifications shown are illustrative and confirmed at quotation."
+          title={<span id="featured-heading">{t("Products to ask us about")}</span>}
+          description="Product images are illustrative. Contact us for current models, verified specifications and availability."
           action={
             <Link
               to="/products"

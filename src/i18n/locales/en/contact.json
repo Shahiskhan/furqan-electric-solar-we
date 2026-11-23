@@ -53,5 +53,9 @@
   "Use digits, spaces, +, - or ( ) only.": "Use digits, spaces, +, - or ( ) only.",
   "Select what you are interested in.": "Select what you are interested in.",
   "Please describe your requirement in at least 15 characters.": "Please describe your requirement in at least 15 characters.",
-  "Please keep the message under 1500 characters.": "Please keep the message under 1500 characters."
+  "Please keep the message under 1500 characters.": "Please keep the message under 1500 characters.",
+  "Call First Number": "Call First Number",
+  "Call Second Number": "Call Second Number",
+  "Map search shows the locality only; exact business pin needs confirmation.": "Map search shows the locality only; exact business pin needs confirmation.",
+  "Contact us for current business hours.": "Contact us for current business hours."
 }

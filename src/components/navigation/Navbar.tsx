@@ -6,7 +6,7 @@ import { navigation, site } from "@/config/site";
 import { LogoLockup } from "@/components/brand/Logo";
 import { buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
 import { cn } from "@/lib/utils";
-import { useLanguage, useT, type Language } from "@/i18n";
+import { useT } from "@/i18n";
 
 export function Navbar() {
   const translate = useT();
@@ -14,7 +14,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const panelRef = useRef<HTMLDivElement | null>(null);
-  const { language, setLanguage } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -51,12 +50,12 @@ export function Navbar() {
           : "border-transparent bg-white",
       )}
     >
-      <nav className="container-page flex h-16 items-center justify-between gap-6 lg:h-20" aria-label={translate("Main")}>
+      <nav className="container-page flex h-16 items-center justify-between gap-3 lg:h-20 2xl:gap-5" aria-label={translate("Main")}>
         <Link to="/" className="shrink-0 rounded-lg" aria-label={`${site.name} — ${translate("Home")}`}>
           <LogoLockup />
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-0.5 xl:flex">
           {navigation.map((item) => (
             <li key={item.href}>
               <NavLink
@@ -64,7 +63,7 @@ export function Navbar() {
                 end={item.href === "/"}
                 className={({ isActive }) =>
                   cn(
-                    "relative inline-flex h-9 items-center rounded-full px-3.5 text-[13.5px] font-500 transition-colors",
+                    "relative inline-flex h-9 items-center rounded-full px-2.5 text-[12.5px] font-500 transition-colors 2xl:px-3.5 2xl:text-[13.5px]",
                     isActive
                       ? "text-navy"
                       : "text-slate-muted hover:bg-mist hover:text-navy",
@@ -88,19 +87,17 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2.5 md:flex">
-          <LanguageSwitcher language={language} setLanguage={setLanguage} />
+        <div className="hidden shrink-0 items-center gap-2.5 2xl:flex">
           <a
             href={buildTelLink()}
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-navy/12 px-4 text-[13px] font-600 text-navy transition hover:border-navy/25 hover:bg-mist"
+            className="inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-navy/12 px-3.5 text-[13px] font-600 text-navy transition hover:border-navy/25 hover:bg-mist"
           >
             <Phone className="size-4" aria-hidden="true" />
-            <span className="hidden xl:inline">{site.contact.phonePrimary}</span>
-            <span className="xl:hidden">{translate("Call")}</span>
+            <span dir="ltr">{site.contact.phonePrimary}</span>
           </a>
           <Link
             to="/contact"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-navy px-5 text-[13px] font-600 text-white shadow-[0_10px_24px_-16px_rgba(16,59,99,0.9)] transition hover:bg-navy-700"
+            className="inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-navy px-4 text-[13px] font-600 text-white shadow-[0_10px_24px_-16px_rgba(16,59,99,0.9)] transition hover:bg-navy-700"
           >
             {translate("Get a Quote")}
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -113,7 +110,7 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? translate("Close menu") : translate("Open menu")}
-          className="grid size-11 place-items-center rounded-full border border-navy/12 text-navy transition hover:bg-mist lg:hidden"
+          className="grid size-11 place-items-center rounded-full border border-navy/12 text-navy transition hover:bg-mist xl:hidden"
         >
           {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
         </button>
@@ -128,7 +125,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-hairline bg-white shadow-xl lg:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-hairline bg-white shadow-xl xl:hidden"
           >
             <div className="container-page flex flex-col gap-1 py-5">
               {navigation.map((item) => (
@@ -147,10 +144,6 @@ export function Navbar() {
                   <ArrowRight className="size-4 text-electric" aria-hidden="true" />
                 </NavLink>
               ))}
-              <div className="flex items-center justify-between px-4 py-3">
-                <span className="text-sm font-600 text-slate-ink">{language === "ur" ? "زبان" : "Language"}</span>
-                <LanguageSwitcher language={language} setLanguage={setLanguage} />
-              </div>
               <div className="mt-4 grid gap-2.5 border-t border-hairline pt-5 sm:grid-cols-2">
                 <Link
                   to="/contact"
@@ -175,13 +168,4 @@ export function Navbar() {
       </AnimatePresence>
     </header>
   );
-}
-
-function LanguageSwitcher({ language, setLanguage }: { language: Language; setLanguage: (language: Language) => void }) {
-  return <div role="group" className="inline-flex items-center rounded-full border border-navy/12 p-0.5 text-xs" aria-label={language === "ur" ? "زبان" : "Language"}>
-    {(["en", "ur"] as const).map((locale) => <button key={locale} type="button" lang={locale} aria-pressed={language === locale}
-      onClick={() => setLanguage(locale)} className={cn("rounded-full px-2.5 py-1.5 transition", language === locale ? "bg-navy text-white" : "text-navy hover:bg-mist")}>
-      {locale === "en" ? "English" : "اردو"}
-    </button>)}
-  </div>;
 }

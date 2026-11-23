@@ -36,6 +36,10 @@ const staticRoutes = [{
         priority: "0.9"
     },
     {
+        loc: "/services",
+        priority: "0.8"
+    },
+    {
         loc: "/manufacturing",
         priority: "0.7"
     },
@@ -77,12 +81,15 @@ const entries = urls
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(`${base}${loc}?lang=en`)}" />
+    <xhtml:link rel="alternate" hreflang="ur" href="${escapeXml(`${base}${loc}?lang=ur`)}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${base}${loc}`)}" />
   </url>`,
     )
     .join("\n");
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries}
 </urlset>
 `;

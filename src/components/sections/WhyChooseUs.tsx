@@ -15,8 +15,8 @@ export function WhyChooseUs({ limit = 6 }: { limit?: number }) {
       <div className="container-page">
         <SectionHeading
           eyebrow={t("Why Choose Us")}
-          title={<span id="why-heading">{t("Reliability that shows up in the details")}</span>}
-          description="Clients stay with us because the equipment is right the first time, and there is someone technical on the line when questions come up."
+          title={<span id="why-heading">{t("Clear product information before you order")}</span>}
+          description={t("Ask about verified specifications, current availability and the supply status of the specific item you need.")}
         />
 
         <Stagger className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
@@ -28,9 +28,9 @@ export function WhyChooseUs({ limit = 6 }: { limit?: number }) {
                   <span className="grid size-11 place-items-center rounded-xl bg-mist text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-solar">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 text-[15.5px] font-700 text-navy">{value.title}</h3>
+                  <h3 className="mt-5 text-[15.5px] font-700 text-navy">{t(value.title)}</h3>
                   <p className="mt-2 text-[13.5px] leading-relaxed text-slate-muted">
-                    {value.description}
+                    {t(value.description)}
                   </p>
                 </div>
               </StaggerItem>
@@ -44,7 +44,7 @@ export function WhyChooseUs({ limit = 6 }: { limit?: number }) {
               to="/why-us"
               className="inline-flex h-11 items-center gap-2 rounded-full border border-navy/15 px-6 text-[13.5px] font-600 text-navy transition hover:bg-mist"
             >
-              See all reasons to work with us
+              {t("More about our products and approach")}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>

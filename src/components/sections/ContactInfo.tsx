@@ -1,36 +1,32 @@
-import { MapPin, Phone, Mail, Clock, MessageCircle, ArrowRight } from "lucide-react";
+import { MapPin, Phone, MessageCircle, ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/motion/Reveal";
 import { site } from "@/config/site";
-import { buildMailLink, buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
-import { useT } from "@/i18n";
+import { buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
+import { useLanguage, useT } from "@/i18n";
 
 export function ContactInfo() {
   const t = useT();
+  const { language } = useLanguage();
   const items = [
     {
       icon: MapPin,
-      label: "Head Office",
-      value: `${site.contact.addressLine1}, ${site.contact.addressLine2}`,
+      label: "Location",
+      value: language === "ur" ? site.locationUrdu : `${site.contact.addressLine1}, ${site.contact.addressLine2}`,
       href: site.contact.mapsUrl,
       external: true,
     },
     {
       icon: Phone,
-      label: "Phone",
+      label: "Phone 1",
       value: site.contact.phonePrimary,
       href: buildTelLink(),
     },
     {
-      icon: Mail,
-      label: "Email",
-      value: site.contact.email,
-      href: buildMailLink(),
-    },
-    {
-      icon: Clock,
-      label: "Working Hours",
-      value: site.contact.hours,
+      icon: Phone,
+      label: "Phone 2",
+      value: site.contact.phoneSecondary,
+      href: buildTelLink(site.contact.phoneSecondary),
     },
   ];
 
@@ -41,7 +37,7 @@ export function ContactInfo() {
           <SectionHeading
             eyebrow={t("Get in Touch")}
             title={<span id="contact-info-heading">{t("Talk to our team directly")}</span>}
-            description={t("Send your requirement, drawings or load list and we will respond with a recommendation and pricing.")}
+            description={t("Send your requirement to ask about current product or service availability, verified specifications and pricing.")}
           />
           <a
             href={buildWhatsAppLink(generalInquiryMessage())}
@@ -69,6 +65,7 @@ export function ContactInfo() {
                     <a
                       href={href}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      dir={label === "Location" ? (language === "ur" ? "rtl" : "ltr") : "ltr"}
                       className="mt-1 block text-[13.5px] font-500 leading-snug text-navy transition hover:text-electric-600"
                     >
                       {value}
@@ -89,6 +86,7 @@ export function ContactInfo() {
             {t("View on map")}
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </a>
+          {!site.contact.mapLocationConfirmed && <p className="mt-2 text-[11px] leading-relaxed text-slate-muted">{t("Map search shows the locality only; exact business pin needs confirmation.")}</p>}
         </Reveal>
       </div>
     </section>

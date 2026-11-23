@@ -18,7 +18,7 @@ export function CategoryShowcase() {
               A complete electrical and solar product range
             </span>
           }
-          description="From rooftop solar inverters to heavy-duty drives and lighting, every category is backed by technical guidance and stocked fast-moving lines."
+          description="Browse solar, electrical, industrial and agricultural product categories. Ask our team to confirm current models, specifications and availability."
           action={
             <Link
               to="/products"
@@ -40,10 +40,7 @@ export function CategoryShowcase() {
 
         <div className="mt-6 flex items-center gap-2 rounded-xl bg-mist px-5 py-4 text-[13px] text-slate-muted">
           <ArrowUpRight className="size-4 shrink-0 text-electric" aria-hidden="true" />
-          <p>
-            Need something specific? Share your load schedule or bill and we will recommend a
-            configuration — no obligation.
-          </p>
+          <p>{t("Need a specific product? Share its name and your requirement so we can confirm available options.")}</p>
         </div>
       </div>
     </section>

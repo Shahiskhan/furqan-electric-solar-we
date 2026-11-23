@@ -1,21 +1,19 @@
 import { useState } from "react";
 import { z } from "zod";
-import { Send, MessageCircle, Mail, Loader2 } from "lucide-react";
+import { Send, MessageCircle, Loader2 } from "lucide-react";
 import { FormField, FormItem, FormLabel, FormMessage, useZodForm } from "@/components/ui/form";
 import { site } from "@/config/site";
-import { buildMailLink, buildTelLink, buildWhatsAppLink } from "@/lib/contact";
+import { buildTelLink, buildWhatsAppLink } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n";
 
 export const contactSchema = z.object({
   name: z.string().min(2, "Please enter your full name.").max(80),
-  email: z.email("Enter a valid email address.").min(1, "Email is required."),
   phone: z
     .string()
     .min(7, "Please enter a reachable phone number.")
     .max(20)
     .regex(/^[0-9+\-()\s]+$/, { message: "Use digits, spaces, +, - or ( ) only." }),
-  company: z.string().max(100).optional().or(z.literal("")),
   interest: z.string().min(1, "Select what you are interested in."),
   message: z
     .string()
@@ -31,7 +29,11 @@ const interests = [
   "LED lighting",
   "Electrical products",
   "Solar accessories",
+  "Solar panels",
+  "Batteries",
   "Industrial electrical equipment",
+  "Agricultural machinery",
+  "Repairing & services",
   "Custom panel assembly",
   "Other enquiry",
 ];
@@ -51,18 +53,14 @@ export function ContactForm() {
     reset,
   } = useZodForm<ContactFormValues, unknown, ContactFormValues>(contactSchema, {
     name: "",
-    email: "",
     phone: "",
-    company: "",
     interest: "",
     message: "",
   });
 
   const onSubmit = async (values: ContactFormValues) => {
-    // No backend is configured yet: surface the enquiry through WhatsApp/email
-    // instead of pretending the submission was stored.
+    // No backend is configured; this only prepares a WhatsApp inquiry.
     setStatus("sending");
-    await new Promise((resolve) => setTimeout(resolve, 350));
     setSubmitted(values);
     setStatus("valid");
     reset();
@@ -73,8 +71,6 @@ export function ContactForm() {
       t("New enquiry via website"),
       `Name: ${submitted.name}`,
       `${t("Phone")}: ${submitted.phone}`,
-      submitted.email ? `${t("Email")}: ${submitted.email}` : "",
-      submitted.company ? `${t("Company")}: ${submitted.company}` : "",
       `${t("Interest")}: ${t(submitted.interest)}`,
       `${t("Requirement")}: ${submitted.message}`,
     ]
@@ -83,30 +79,25 @@ export function ContactForm() {
     : "";
 
   const whatsappHref = buildWhatsAppLink(composedMessage || (document.documentElement.lang === "ur" ? "السلام علیکم، مجھے قیمت کی پیشکش درکار ہے۔" : "Hello, I would like a quotation."));
-  const mailHref = buildMailLink(
-    site.contact.salesEmail,
-    submitted ? `Website enquiry — ${submitted.interest}` : "Website enquiry",
-  );
-
   return (
     <div className="rounded-3xl border border-hairline bg-white p-6 shadow-lift sm:p-8">
       <div className="mb-6">
         <h2 className="text-xl font-700 text-navy sm:text-2xl">{t("Send your requirement")}</h2>
         <p className="mt-2 text-[13.5px] leading-relaxed text-slate-muted">
-          {t("Complete the form and we will prepare a WhatsApp or email enquiry for you. Nothing is stored on this website — your message goes directly to our team.")}
+          {t("Complete the form to prepare a WhatsApp message for our team. Nothing is stored on this website. Your inquiry is sent only when you open WhatsApp and tap send.")}
         </p>
       </div>
 
       {status === "valid" && submitted ? (
         <div className="rounded-2xl border border-[#bfe6cf] bg-[#f1fbf5] p-5">
           <p className="flex items-center gap-2 text-[14px] font-700 text-[#0f7a45]">
-            <Mail className="size-4.5" aria-hidden="true" />
+            <MessageCircle className="size-4.5" aria-hidden="true" />
             {t("Your enquiry is ready to send")}
           </p>
           <p className="mt-2 text-[13px] leading-relaxed text-[#22663f]">
-            {t("Choose WhatsApp for the fastest response, or send the same details by email. Our team replies during")} {site.contact.hours}.
+            {t("Your details are ready. Tap below to open WhatsApp and send the inquiry to our team.")}
           </p>
-          <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+          <div className="mt-4">
             <a
               href={whatsappHref}
               target="_blank"
@@ -115,13 +106,6 @@ export function ContactForm() {
             >
               <MessageCircle className="size-4" aria-hidden="true" />
               {t("Send on WhatsApp")}
-            </a>
-            <a
-              href={mailHref}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-navy text-[13px] font-600 text-white transition hover:bg-navy-700"
-            >
-              <Mail className="size-4" aria-hidden="true" />
-              {t("Send by Email")}
             </a>
           </div>
           <button
@@ -138,7 +122,7 @@ export function ContactForm() {
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
-            <FormField error={errors.name?.message}>
+            <FormField error={errors.name?.message ? t(errors.name.message) : undefined}>
               <FormItem>
                 <FormLabel htmlFor="name">{t("Full name *")}</FormLabel>
                 <input
@@ -153,54 +137,26 @@ export function ContactForm() {
               </FormItem>
             </FormField>
 
-            <FormField error={errors.phone?.message}>
+            <FormField error={errors.phone?.message ? t(errors.phone.message) : undefined}>
               <FormItem>
                 <FormLabel htmlFor="phone">{t("Phone / WhatsApp *")}</FormLabel>
                 <input
                   id="phone"
                   type="tel"
+                  dir="ltr"
                   autoComplete="tel"
                   aria-invalid={!!errors.phone}
                   placeholder="+92 300 0000000"
-                  className={inputClasses}
+                  className={cn(inputClasses, "text-left")}
                   {...register("phone")}
                 />
                 <FormMessage />
               </FormItem>
             </FormField>
 
-            <FormField error={errors.email?.message}>
-              <FormItem>
-                <FormLabel htmlFor="email">{t("Email *")}</FormLabel>
-                <input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  aria-invalid={!!errors.email}
-                  placeholder="you@company.com"
-                  className={inputClasses}
-                  {...register("email")}
-                />
-                <FormMessage />
-              </FormItem>
-            </FormField>
-
-            <FormField error={errors.company?.message}>
-              <FormItem>
-                <FormLabel htmlFor="company">{t("Company (optional)")}</FormLabel>
-                <input
-                  id="company"
-                  autoComplete="organization"
-                  placeholder={t("Company name")}
-                  className={inputClasses}
-                  {...register("company")}
-                />
-                <FormMessage />
-              </FormItem>
-            </FormField>
           </div>
 
-          <FormField error={errors.interest?.message}>
+          <FormField error={errors.interest?.message ? t(errors.interest.message) : undefined}>
             <FormItem>
               <FormLabel htmlFor="interest">{t("I am interested in *")}</FormLabel>
               <select
@@ -223,7 +179,7 @@ export function ContactForm() {
             </FormItem>
           </FormField>
 
-          <FormField error={errors.message?.message}>
+          <FormField error={errors.message?.message ? t(errors.message.message) : undefined}>
             <FormItem>
               <FormLabel htmlFor="message">{t("Your requirement *")}</FormLabel>
               <textarea
@@ -257,7 +213,7 @@ export function ContactForm() {
           </button>
 
           <p className="text-center text-[11.5px] leading-relaxed text-slate-muted">
-            {t("By submitting you agree to be contacted about your enquiry. We never share your details.")}
+            {t("This website does not store your inquiry. It is prepared in WhatsApp and sent only after you tap send there.")}
           </p>
         </form>
       )}

@@ -1,48 +1,42 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Phone, MessageCircle, ArrowRight, Clock, Mail } from "lucide-react";
+import { Phone, MessageCircle, ArrowRight, Clock } from "lucide-react";
 import { site, announcement } from "@/config/site";
-import { buildMailLink, buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
+import { buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n";
+import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
 
 export function AnnouncementBar() {
   const t = useT();
   if (!announcement.enabled) return null;
 
   return (
-    <div className="relative z-50 bg-navy text-white">
-      <div className="container-page flex h-9 items-center justify-between gap-4 text-[11.5px] sm:h-10 sm:text-xs">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="size-1.5 shrink-0 animate-pulse rounded-full bg-solar" aria-hidden="true" />
-          <p className="truncate text-white/85">{t(announcement.text)}</p>
-        </div>
-        <div className="hidden items-center gap-5 sm:flex">
+    <div className="relative z-50 border-b border-hairline bg-white text-navy">
+      <div className="container-page flex min-h-12 items-center justify-between gap-2 py-1 text-[11.5px] sm:gap-3 sm:text-xs">
+        <LanguageSwitcher compact />
+        <p className="hidden min-w-0 flex-1 truncate px-4 text-center text-slate-muted 2xl:block">
+          <span className="mr-2 inline-block size-1.5 rounded-full bg-solar align-middle" aria-hidden="true" />
+          {t(announcement.text)}
+        </p>
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 2xl:hidden">
           <a
             href={buildTelLink()}
-            className="inline-flex items-center gap-1.5 text-white/80 transition hover:text-white"
+            aria-label={`${t("Call First Number")} ${site.contact.phonePrimary}`}
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-navy/12 px-2.5 text-[11.5px] font-600 text-navy transition hover:border-navy/25 hover:bg-mist sm:px-3"
           >
             <Phone className="size-3.5" aria-hidden="true" />
-            <span className="hidden md:inline">{site.contact.phonePrimary}</span>
-            <span className="md:hidden">{t("Call")}</span>
+            <span className="hidden min-[420px]:inline" dir="ltr">{site.contact.phonePrimary}</span>
+            <span className="min-[420px]:hidden">{t("Call")}</span>
           </a>
-          <a
-            href={buildMailLink()}
-            className="inline-flex items-center gap-1.5 text-white/80 transition hover:text-white"
+          <Link
+            to={announcement.ctaHref}
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-navy px-2.5 text-[11.5px] font-600 text-white transition hover:bg-navy-700 sm:px-3"
           >
-            <Mail className="size-3.5" aria-hidden="true" />
-            <span className="hidden lg:inline">{site.contact.email}</span>
-            <span className="lg:hidden">{t("Email")}</span>
-          </a>
-          <a
-            href={buildWhatsAppLink(generalInquiryMessage())}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-600 text-solar transition hover:text-white"
-          >
-            <MessageCircle className="size-3.5" aria-hidden="true" />
-            {t("WhatsApp")}
-          </a>
+            <span className="hidden min-[420px]:inline">{t("Get a Quote")}</span>
+            <span className="min-[420px]:hidden">{t("Quote")}</span>
+            <ArrowRight className="hidden size-3.5 min-[420px]:block" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </div>
@@ -79,7 +73,7 @@ export function FloatingActions() {
 
 export function CtaBand({
   title = "Ready to power your next project?",
-  description = "Tell us what you are installing and we will recommend the right equipment, lead time and pricing.",
+  description = "Share your requirement and ask us to confirm current product availability, specifications, pricing and service scope.",
 }: {
   title?: string;
   description?: string;
@@ -106,7 +100,7 @@ export function CtaBand({
             </p>
             <p className="mt-4 inline-flex items-center gap-2 text-xs text-white/55">
               <Clock className="size-3.5" aria-hidden="true" />
-              {site.contact.hours}
+              {t(site.contact.hours)}
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">

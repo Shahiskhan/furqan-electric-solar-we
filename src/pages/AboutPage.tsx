@@ -6,54 +6,51 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/layout/AnnouncementBar";
 import { SmartImage } from "@/components/ui/smart-image";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { processSteps } from "@/data/company";
 import { site } from "@/config/site";
-import { useT } from "@/i18n";
+import { useLanguage, useT } from "@/i18n";
 
 const pillars = [
   {
     icon: Target,
     title: "Our Mission",
-    text: "Make dependable solar and industrial electrical equipment accessible to projects of every size, with technical guidance included as standard.",
+    text: "Make it easier for customers to learn about solar, electrical, industrial and agricultural product options.",
   },
   {
     icon: Compass,
-    title: "Our Approach",
-    text: "Understand the load, the duty cycle and the site. Then recommend equipment that fits — nothing oversized, nothing under-specified.",
+    title: "Our Vision",
+    text: "Help customers make informed decisions with current product details and clear inquiry channels.",
   },
   {
     icon: Handshake,
     title: "Our Commitment",
-    text: "Stand behind what we supply. Support continues after dispatch with spares, guidance and commissioning assistance.",
+    text: "Confirm specifications, availability and supply status before a customer places an order.",
   },
   {
     icon: Lightbulb,
     title: "Our Focus",
-    text: "Energy efficiency. Solar generation, drive-based motor control and LED lighting all reduce running costs for our clients.",
+    text: "Respond to customer questions about products and service availability.",
   },
 ];
 
-const capabilityStages = [
-  { label: "Electrical supply", text: "A broad catalogue of everyday electrical equipment." },
-  { label: "Industrial control", text: "Motor control equipment and panel assembly capability." },
-  { label: "Solar systems", text: "Solar inverters and accessory ranges for varied applications." },
-  { label: "Assembly & testing", text: "Selected equipment assembled and functionally tested in-house." },
-  { label: "Project support", text: "Technical guidance for commercial, industrial and residential work." },
+const businessAreas = [
+  "Solar Panels", "Solar Inverters", "Lithium Batteries", "Solar Accessories", "DC Cables", "AC Cables",
+  "VFD Drives", "Electrical Products", "Industrial Electrical Equipment", "Agricultural Machinery", "Repairing & Services",
 ];
 
 export default function AboutPage() {
   const t = useT();
+  const { language } = useLanguage();
   return (
     <>
       <Seo
         title="About Us"
-        description="Learn about Furqan Electric and Solar Energy System (SMC) Private Limited — an electrical and solar equipment supplier with in-house assembly and testing capability."
+        description="Learn about Furqan Electric and Solar Energy System (SMC) Private Limited, its leadership, location and solar, electrical, industrial and agricultural product areas."
         path="/about"
       />
       <PageHeader
         eyebrow={t("Our Company")}
-        title={t("Electrical and solar expertise, under one roof")}
-        description={site.legalName}
+        title={t("About Furqan Electric and Solar")}
+        description={language === "ur" ? site.urduLegalName : site.legalName}
         crumbs={[{ label: t("About Us") }]}
       />
 
@@ -65,24 +62,24 @@ export default function AboutPage() {
               {t("Who We Are")}
             </span>
             <h2 className="mt-4 text-[1.75rem] font-700 leading-[1.12] sm:text-4xl">
-              {t("Built for projects where the equipment has to work")}
+              {t("Solar, electrical and industrial product areas")}
             </h2>
             <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-slate-muted">
               <p>
-                {t("Furqan Electric & Solar Energy System began as an electrical supply business and grew into a full-range supplier of solar systems, inverters, VFD drives, LED lighting and industrial electrical equipment.")}
+                {t("Furqan Electric and Solar Energy System (SMC) Private Limited is based in Kamar Mushani, Mianwali, Punjab, Pakistan.")}
               </p>
               <p>
-                {t("Over time, our focus shifted from simply supplying stock to solving problems: helping clients size systems correctly, assembling panels in-house and testing equipment before it leaves our facility.")}
+                {t("The company’s areas include solar energy products, electrical products, industrial electrical equipment and agricultural machinery. Product range, models and specifications are confirmed on inquiry.")}
               </p>
               <p>
-                {t("Today we work with contractors, manufacturers, facility teams and homeowners across Pakistan. We are a technical partner as much as a supplier.")}
+                {t("Repairing, maintenance, installation and technical support availability is confirmed for each requirement and location.")}
               </p>
             </div>
             <Link
               to="/manufacturing"
               className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-navy px-6 text-[13.5px] font-600 text-white transition hover:bg-navy-700"
             >
-              {t("See our manufacturing capability")}
+              {t("Ask about products and services")}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </Reveal>
@@ -145,54 +142,35 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="bg-white py-14 sm:py-18" aria-labelledby="leadership-heading">
+        <div className="container-page">
+          <div className="max-w-2xl rounded-2xl border border-hairline bg-mist p-6 sm:p-8">
+            <p className="eyebrow">{t("Company Leadership")}</p>
+            <h2 id="leadership-heading" className="mt-3 text-2xl font-700 text-navy">{t("Chief Executive Officer")}</h2>
+            <p className="mt-2 text-lg font-600 text-slate-ink">{language === "ur" ? site.ceoUrdu : site.ceo}</p>
+            <p className="mt-2 text-sm text-slate-muted">{language === "ur" ? site.locationUrdu : `${site.contact.addressLine1}, ${site.contact.addressLine2}`}</p>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-white py-20 sm:py-24" aria-labelledby="timeline-heading">
         <div className="container-page">
           <SectionHeading
-            eyebrow={t("Our Capabilities")}
-            title={<span id="timeline-heading">{t("Support across electrical and solar projects")}</span>}
+            eyebrow={t("Business Areas")}
+            title={<span id="timeline-heading">{t("Products and services to ask us about")}</span>}
+            description={t("Current availability, model information and service coverage are confirmed by our team.")}
           />
-          <Reveal className="mt-12">
-            <ol className="relative space-y-0 border-l border-hairline pl-8">
-              {capabilityStages.map((item) => (
-                <li key={item.label} className="relative pb-9 last:pb-0">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[2.15rem] top-1 grid size-4 place-items-center rounded-full border-2 border-electric bg-white"
-                  />
-                  <p className="font-display text-sm font-700 text-electric-600">{t(item.label)}</p>
-                  <p className="mt-1 text-[14.5px] leading-relaxed text-slate-ink">{t(item.text)}</p>
-                </li>
-              ))}
-            </ol>
+          <Reveal className="mt-10">
+            <div className="flex flex-wrap gap-2.5">
+              {businessAreas.map((area) => <span key={area} className="rounded-full border border-hairline bg-mist px-4 py-2 text-sm text-navy">{t(area)}</span>)}
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-mist py-20 sm:py-24" aria-labelledby="process-heading">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow={t("How We Work")}
-            title={<span id="process-heading">{t("A clear path from inquiry to delivery")}</span>}
-          />
-          <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((step) => (
-              <StaggerItem key={step.step} className="h-full">
-                <div className="h-full rounded-2xl border border-hairline bg-white p-6">
-                  <span className="font-display text-2xl font-700 text-navy/20">{step.step}</span>
-                  <h3 className="mt-2 text-[15px] font-700 text-navy">{t(step.title)}</h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-slate-muted">
-                    {t(step.description)}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
-
       <CtaBand
-        title="Have a project on the drawing board?"
-        description="Share the details and our team will help you specify the right equipment before you order."
+        title="Have a question about a product or service?"
+        description="Share your requirement so the team can confirm available products, specifications and service scope."
       />
     </>
   );

@@ -44,7 +44,7 @@ export function ProductCard({ product, compact = false }: { product: Product; co
 
       <div className="flex flex-1 flex-col p-5">
         <p className="text-[11px] font-600 uppercase tracking-[0.14em] text-electric-600">
-          {t("Model")} {product.model}
+          {product.model ? <>{t("Model")} {product.model}</> : t("Contact us for current models")}
         </p>
         <h3 className="mt-1.5 text-[17px] font-700 leading-snug text-navy">
           <Link to={`/products/${product.slug}`} className="hover:text-electric-600">

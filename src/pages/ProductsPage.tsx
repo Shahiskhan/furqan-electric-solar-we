@@ -27,14 +27,14 @@ export default function ProductsPage() {
   return (
     <>
       <Seo
-        title="Products — Solar Inverters, VFD Drives & LED Lighting"
-        description="Browse solar inverters, variable frequency drives, LED lighting, distribution boards, solar accessories and industrial electrical equipment supplied by Furqan Electric & Solar."
+        title="Solar, Electrical, Industrial & Agricultural Products"
+        description="Browse solar, electrical, industrial and agricultural product categories from Furqan Electric and Solar Energy System. Confirm current models, specifications and availability with the team."
         path="/products"
       />
       <PageHeader
         eyebrow={t("Product Catalogue")}
-        title={t("Equipment for solar, industrial and everyday electrical use")}
-        description={t("Filter by category or search by name, model or feature. Specifications are illustrative — request a quote for confirmed data.")}
+        title={t("Solar, electrical, industrial and agricultural product range")}
+        description={t("Filter by category or search by product name. Contact us for current models, verified specifications and availability.")}
         crumbs={[{ label: "Products" }]}
       />
 
@@ -48,7 +48,7 @@ export default function ProductsPage() {
               <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-slate-muted">
                 {activeCategory
                   ? t(activeCategory.description)
-                  : t("Six categories spanning solar energy systems, drive technology, lighting and industrial electrical equipment.")}
+                  : t("Browse solar, electrical, industrial and agricultural product categories. Ask us about current availability.")}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ export default function ProductsPage() {
                 className="inline-flex h-10 items-center gap-2 rounded-full border border-navy/15 px-4 text-[12.5px] font-600 text-navy transition hover:bg-mist"
               >
                 <Phone className="size-4" aria-hidden="true" />
-                {t("Call sales")}
+                {t("Call")}
               </a>
             </div>
           </div>

@@ -107,8 +107,8 @@ export default function GalleryPage() {
       />
 
       <CtaBand
-        title="Want to see our work in person?"
-        description="Arrange a visit to our facility, or request project references relevant to your industry."
+        title="Need information about these images?"
+        description="Contact us if you need information about a specific image or want to confirm whether a product or service is currently available."
       />
     </>
   );

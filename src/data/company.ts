@@ -8,40 +8,24 @@ export interface Capability {
 
 export const capabilities: Capability[] = [
   {
-    title: "In-house Assembly",
-    description:
-      "Panels, drivers and luminaires are assembled at our facility so quality checks happen at every stage rather than only on arrival.",
+    title: "Manufactured",
+    description: "Manufacturing status is confirmed for each specific product before quotation.",
     icon: "factory",
   },
   {
-    title: "Component Inspection",
-    description:
-      "Incoming components are inspected and matched to the load profile of each project before assembly begins.",
+    title: "Assembled",
+    description: "Assembly scope and location are confirmed for each product or project.",
     icon: "layers",
   },
   {
-    title: "Functional Testing",
-    description:
-      "Every assembled unit runs a functional test — load, protection and control behaviour — before dispatch.",
+    title: "Distributed",
+    description: "Distribution arrangements are confirmed for the specific brand and product.",
     icon: "gauge",
   },
   {
-    title: "Quality Documentation",
-    description:
-      "Test results, wiring schedules and technical datasheets accompany commercial and industrial dispatches.",
+    title: "Supplied",
+    description: "Current availability, supplied configuration and terms are confirmed on inquiry.",
     icon: "shield-check",
-  },
-  {
-    title: "Project Engineering",
-    description:
-      "We help size inverters, drives and protection equipment to actual site conditions instead of catalogue defaults.",
-    icon: "settings",
-  },
-  {
-    title: "After-Sales Support",
-    description:
-      "Technical guidance for installers and maintenance teams, including commissioning support where required.",
-    icon: "workflow",
   },
 ];
 
@@ -53,73 +37,24 @@ export interface Value {
 
 export const values: Value[] = [
   {
-    title: "Technically Correct Supply",
-    description:
-      "Equipment is selected against real load, duty cycle and site conditions — not simply matched to a catalogue page.",
+    title: "Verified Product Information",
+    description: "Ask us for the current datasheet and exact product details before ordering.",
     icon: "cpu",
   },
   {
-    title: "Verified Quality",
-    description:
-      "Assembly and testing are handled in-house, so we can stand behind what leaves the facility.",
+    title: "Availability Confirmed",
+    description: "Current stock, lead time and supply options are confirmed for each inquiry.",
     icon: "badge-check",
   },
   {
-    title: "Engineering Support",
-    description:
-      "Your team gets sizing guidance, wiring schedules and commissioning help from people who understand the equipment.",
+    title: "Clear Supply Status",
+    description: "Manufacturing, assembly, distribution or supply status is confirmed product by product.",
     icon: "wrench",
   },
   {
-    title: "Reliable Delivery",
-    description:
-      "Clear lead times, dispatch tracking and stocked fast-moving items so projects keep moving.",
-    icon: "truck",
-  },
-  {
-    title: "Responsive Communication",
-    description:
-      "Direct access by phone and WhatsApp — no ticket queues when an installation is waiting on an answer.",
+    title: "Direct Contact",
+    description: "Contact the team by the listed phone numbers or WhatsApp to discuss your requirement.",
     icon: "headset",
-  },
-  {
-    title: "Long-Term Partnership",
-    description:
-      "Spares, replacements and upgrades are supported after the initial sale, for the life of the installation.",
-    icon: "shield",
-  },
-];
-
-export interface ProcessStep {
-  step: string;
-  title: string;
-  description: string;
-}
-
-export const processSteps: ProcessStep[] = [
-  {
-    step: "01",
-    title: "Requirement Review",
-    description:
-      "We review load data, site conditions and project timelines with your team.",
-  },
-  {
-    step: "02",
-    title: "Equipment Selection",
-    description:
-      "Inverters, drives, lighting and protection devices are matched to the actual duty profile.",
-  },
-  {
-    step: "03",
-    title: "Assembly & Testing",
-    description:
-      "Panels and luminaires are assembled in-house and functionally tested before dispatch.",
-  },
-  {
-    step: "04",
-    title: "Delivery & Support",
-    description:
-      "Equipment is dispatched with documentation, followed by commissioning and after-sales guidance.",
   },
 ];
 
@@ -180,22 +115,18 @@ export interface Faq {
 export const faqs: Faq[] = [
   {
     question: "Are your products manufactured in-house?",
-    answer:
-      "Assembly, wiring and functional testing of our control panels and selected luminaires take place at our own facility. Other equipment is sourced from manufacturing partners and inspected before dispatch.",
+    answer: "Manufacturing, assembly, distribution or supply status depends on the product. Please confirm the status of the specific item with our team.",
   },
   {
-    question: "Do you supply equipment outside your city?",
-    answer:
-      "Yes. We dispatch across Pakistan through freight and courier partners. Share your project location and we will confirm lead time and delivery terms.",
+    question: "How do I confirm product availability?",
+    answer: "Contact us with the product name and quantity. We will confirm current availability and applicable terms for your inquiry.",
   },
   {
-    question: "Can you help size a solar or VFD system?",
-    answer:
-      "Yes. Send us load details, motor ratings or your electricity bill and our team will recommend a suitable configuration before you commit.",
+    question: "Where can I find product specifications?",
+    answer: "Specifications are not published where verified product data is unavailable. Ask us for the current datasheet and confirmed ratings.",
   },
   {
     question: "How do I get a quotation?",
-    answer:
-      "Message us on WhatsApp or call directly. Include the product, quantity and site details so we can respond with accurate pricing.",
+    answer: "Call or message us on WhatsApp with the product or service, quantity and location. The team will confirm pricing and terms for your inquiry.",
   },
 ];

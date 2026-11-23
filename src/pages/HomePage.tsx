@@ -15,8 +15,8 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title="Solar Inverters, VFD Drives & Electrical Equipment"
-        description="Furqan Electric and Solar Energy System (SMC) Private Limited supplies solar inverters, VFD drives, LED lighting and industrial electrical equipment with in-house assembly and testing."
+        title="Solar, Electrical, Industrial & Agricultural Products"
+        description="Explore solar, electrical, industrial and agricultural product categories from Furqan Electric and Solar Energy System (SMC) Private Limited. Confirm current products and specifications with the team."
         path="/"
       />
       <Hero />

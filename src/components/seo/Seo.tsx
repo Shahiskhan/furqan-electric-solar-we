@@ -32,6 +32,63 @@ function upsertLink(rel: string, href: string) {
   element.setAttribute("href", href);
 }
 
+function upsertHreflang(hreflang: string, href: string) {
+  let element = document.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${hreflang}"]`);
+  if (!element) {
+    element = document.createElement("link");
+    element.rel = "alternate";
+    element.hreflang = hreflang;
+    document.head.appendChild(element);
+  }
+  element.href = href;
+}
+
+function upsertCompanyStructuredData() {
+  const address = {
+    "@type": "PostalAddress",
+    streetAddress: "Kamar Mushani",
+    addressLocality: "Mianwali",
+    addressRegion: "Punjab",
+    addressCountry: "PK",
+  };
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${site.url}/#organization`,
+        name: site.legalName,
+        alternateName: site.urduLegalName,
+        url: site.url,
+        logo: `${site.url}/images/logo.png`,
+        address,
+        employee: [{ "@type": "Person", name: site.ceo, jobTitle: "Chief Executive Officer" }],
+        contactPoint: [
+          { "@type": "ContactPoint", telephone: site.contact.phonePrimary, contactType: "customer inquiries" },
+          { "@type": "ContactPoint", telephone: site.contact.phoneSecondary, contactType: "customer inquiries" },
+        ],
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": `${site.url}/#localbusiness`,
+        name: site.legalName,
+        url: site.url,
+        telephone: site.contact.phonePrimary,
+        address,
+        parentOrganization: { "@id": `${site.url}/#organization` },
+      },
+    ],
+  };
+  let script = document.getElementById("company-structured-data") as HTMLScriptElement | null;
+  if (!script) {
+    script = document.createElement("script");
+    script.id = "company-structured-data";
+    script.type = "application/ld+json";
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(data);
+}
+
 /**
  * Page-level SEO: sets title, description, canonical, Open Graph and Twitter
  * tags imperatively on route change (no extra runtime dependency required).
@@ -52,8 +109,22 @@ export function Seo({
     ? `${t(productTitle[1])} — ${t("Model")} ${productTitle[2]}`
     : title ? t(title) : t("Furqan Electric — Solar Inverters, VFD Drives & Electrical Products");
   const translatedDescription = t(description);
-  const pageTitle = title ? `${translatedTitle} | ${site.shortName}` : translatedTitle;
-  const url = `${site.url}${path ?? pathname}`;
+  const companyName = language === "ur" ? site.urduLegalName : site.legalName;
+  const pageTitle = title ? `${translatedTitle} | ${companyName}` : translatedTitle;
+  const pagePath = path ?? pathname;
+  const baseUrl = new URL(pagePath, site.url);
+  const englishUrl = new URL(baseUrl);
+  englishUrl.searchParams.set("lang", "en");
+  const urduUrl = new URL(baseUrl);
+  urduUrl.searchParams.set("lang", "ur");
+  const canonicalUrl = new URL(baseUrl);
+  if (language === "ur") canonicalUrl.searchParams.set("lang", "ur");
+  else canonicalUrl.searchParams.delete("lang");
+  const defaultUrl = new URL(baseUrl);
+  const englishHref = englishUrl.toString();
+  const urduHref = urduUrl.toString();
+  const canonicalHref = canonicalUrl.toString();
+  const defaultHref = defaultUrl.toString();
   const absoluteImage = image.startsWith("http") ? image : `${site.url}${image}`;
 
   useEffect(() => {
@@ -65,10 +136,10 @@ export function Seo({
       noIndex ? "noindex,nofollow" : "index,follow,max-image-preview:large",
     );
     upsertMeta("property", "og:type", type);
-    upsertMeta("property", "og:site_name", site.legalName);
+    upsertMeta("property", "og:site_name", companyName);
     upsertMeta("property", "og:title", pageTitle);
     upsertMeta("property", "og:description", translatedDescription);
-    upsertMeta("property", "og:url", url);
+    upsertMeta("property", "og:url", canonicalHref);
     upsertMeta("property", "og:image", absoluteImage);
     upsertMeta("property", "og:locale", language === "ur" ? "ur_PK" : "en_PK");
     upsertMeta("property", "og:locale:alternate", language === "ur" ? "en_PK" : "ur_PK");
@@ -77,10 +148,14 @@ export function Seo({
     languageMeta.content = language === "ur" ? "ur-PK" : "en-PK";
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", pageTitle);
-    upsertMeta("name", "twitter:description", description);
+    upsertMeta("name", "twitter:description", translatedDescription);
     upsertMeta("name", "twitter:image", absoluteImage);
-    upsertLink("canonical", url);
-  }, [pageTitle, translatedDescription, noIndex, type, url, absoluteImage, language]);
+    upsertLink("canonical", canonicalHref);
+    upsertHreflang("en", englishHref);
+    upsertHreflang("ur", urduHref);
+    upsertHreflang("x-default", defaultHref);
+    upsertCompanyStructuredData();
+  }, [pageTitle, translatedDescription, noIndex, type, canonicalHref, englishHref, urduHref, defaultHref, absoluteImage, language, companyName]);
 
   return null;
 }

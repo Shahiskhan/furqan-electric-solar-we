@@ -5,10 +5,11 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Reveal } from "@/components/motion/Reveal";
 import { site } from "@/config/site";
 import { buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
-import { useT } from "@/i18n";
+import { useLanguage, useT } from "@/i18n";
 
 export default function ContactPage() {
   const t = useT();
+  const { language } = useLanguage();
   const [mapFailed, setMapFailed] = useState(false);
 
   return (
@@ -29,7 +30,7 @@ export default function ContactPage() {
         <div className="container-page grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
           <Reveal className="space-y-4">
             <div className="rounded-3xl bg-navy p-6 text-white shadow-lift sm:p-8">
-              <h2 className="text-lg font-700 text-white sm:text-xl">{t("Fastest response")}</h2>
+              <h2 className="text-lg font-700 text-white sm:text-xl">{t("Contact directly")}</h2>
               <p className="mt-2 text-[13.5px] leading-relaxed text-white/70">
                 {t("Contact us directly with the product and quantity for a quicker reply.")}
               </p>
@@ -48,22 +49,18 @@ export default function ContactPage() {
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/8 px-5 text-sm font-600 text-white transition hover:bg-white/15"
                 >
                   <Phone className="size-4" aria-hidden="true" />
-                  {t("Call")} {site.contact.phonePrimary}
+                  {t("Call First Number")} <span dir="ltr">{site.contact.phonePrimary}</span>
+                </a>
+                <a href={buildTelLink(site.contact.phoneSecondary)} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/8 px-5 text-sm font-600 text-white transition hover:bg-white/15">
+                  <Phone className="size-4" aria-hidden="true" />
+                  {t("Call Second Number")} <span dir="ltr">{site.contact.phoneSecondary}</span>
                 </a>
               </div>
               <dl className="mt-6 space-y-3.5 border-t border-white/10 pt-5 text-[13px]">
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.14em] text-solar">{t("Sales email")}</dt>
-                  <dd className="mt-1 text-white/85">{site.contact.salesEmail}</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] uppercase tracking-[0.14em] text-solar">{t("Hours")}</dt>
-                  <dd className="mt-1 text-white/85">{site.contact.hours}</dd>
-                </div>
-                <div>
                   <dt className="text-[11px] uppercase tracking-[0.14em] text-solar">{t("Address")}</dt>
                   <dd className="mt-1 text-white/85">
-                    {site.contact.addressLine1}, {site.contact.addressLine2}
+                    {language === "ur" ? site.locationUrdu : `${site.contact.addressLine1}, ${site.contact.addressLine2}`}
                   </dd>
                 </div>
               </dl>
@@ -74,7 +71,7 @@ export default function ContactPage() {
             <div className="overflow-hidden rounded-3xl border border-hairline bg-white">
               <div className="flex items-center gap-2 border-b border-hairline px-5 py-4">
                 <MapPin className="size-4 text-electric" aria-hidden="true" />
-                <p className="text-[13.5px] font-600 text-navy">{t("Find our facility")}</p>
+                <p className="text-[13.5px] font-600 text-navy">{t("Company location")}</p>
               </div>
               {mapFailed ? (
                 <div className="flex flex-col items-center justify-center gap-2 px-6 py-12 text-center">
@@ -106,8 +103,7 @@ export default function ContactPage() {
             </div>
 
             <p className="rounded-2xl border border-solar/40 bg-solar-50 px-4 py-3 text-[11.5px] leading-relaxed text-[#7a5d04]">
-              {t("Contact details on this page are configurable placeholders. Update")}
-              <code className="font-600">src/config/site.ts</code> {t("with verified company details before launch.")}
+              {!site.contact.mapLocationConfirmed && t("Map search shows the locality only; exact business pin needs confirmation.")}
             </p>
           </Reveal>
         </div>

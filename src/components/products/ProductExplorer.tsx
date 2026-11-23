@@ -50,7 +50,7 @@ export function ProductExplorer({ initialCategory = "all" }: { initialCategory?:
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("Search by name, model or feature")}
+            placeholder={t("Search by product name")}
             className="h-11 w-full rounded-full border border-hairline bg-mist pr-10 pl-11 text-sm text-slate-ink outline-none transition placeholder:text-slate-muted/70 focus:border-electric focus:bg-white focus:ring-4 focus:ring-electric/12"
           />
           {query && (

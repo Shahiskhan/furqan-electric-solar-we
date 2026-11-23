@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -7,18 +7,20 @@
     <meta name="theme-color" content="#103B63" />
     <script>
       try {
-        const savedLanguage = localStorage.getItem("furqan-language");
-        if (savedLanguage === "ur") {
-          document.documentElement.lang = "ur";
-          document.documentElement.dir = "rtl";
-          document.documentElement.dataset.language = "ur";
-        }
+        const requested = new URLSearchParams(window.location.search).get("lang");
+        const savedLanguage = requested === "ur" || requested === "en"
+          ? requested
+          : localStorage.getItem("furqan-language") === "ur" ? "ur" : "en";
+        document.documentElement.lang = savedLanguage;
+        document.documentElement.dir = savedLanguage === "ur" ? "rtl" : "ltr";
+        document.documentElement.dataset.language = savedLanguage;
+        localStorage.setItem("furqan-language", savedLanguage);
       } catch {}
     </script>
-    <title>Furqan Electric &amp; Solar Energy System (SMC) Pvt. Ltd.</title>
+    <title>Furqan Electric and Solar Energy System (SMC) Private Limited</title>
     <meta
       name="description"
-      content="Furqan Electric and Solar Energy System (SMC) Private Limited supplies solar inverters, VFD drives, LED lighting and industrial electrical equipment, backed by in-house manufacturing and quality testing."
+      content="Explore solar, electrical, industrial and agricultural product categories from Furqan Electric and Solar Energy System (SMC) Private Limited. Confirm current products, specifications and availability with the team."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

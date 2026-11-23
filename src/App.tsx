@@ -10,6 +10,7 @@ import WhyUsPage from "@/pages/WhyUsPage";
 import GalleryPage from "@/pages/GalleryPage";
 import ContactPage from "@/pages/ContactPage";
 import NotFoundPage from "@/pages/NotFoundPage";
+import ServicesPage from "@/pages/ServicesPage";
 
 /** Scrolls to the top on route change (unless a hash target is present). */
 function ScrollToTop() {
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/:slug" element={<ProductDetailPage />} />
           <Route path="/manufacturing" element={<ManufacturingPage />} />
+          <Route path="/services" element={<ServicesPage />} />
           <Route path="/why-us" element={<WhyUsPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/contact" element={<ContactPage />} />

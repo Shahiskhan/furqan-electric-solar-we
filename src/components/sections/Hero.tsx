@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Phone, MessageCircle, ShieldCheck, Zap, Sun } from "lucide-react";
+import { ArrowRight, Phone, MessageCircle, Wheat, Zap, Sun } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { SmartImage } from "@/components/ui/smart-image";
 import { usePrefersReducedMotion } from "@/hooks/useInView";
@@ -8,9 +8,9 @@ import { buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/co
 import { useT } from "@/i18n";
 
 const highlights = [
-  { icon: Sun, label: "Solar Systems" },
-  { icon: Zap, label: "VFD Drives" },
-  { icon: ShieldCheck, label: "Tested In-House" },
+  { icon: Sun, label: "Solar Products" },
+  { icon: Zap, label: "Electrical Products" },
+  { icon: Wheat, label: "Agricultural Machinery" },
 ];
 
 export function Hero() {
@@ -70,9 +70,9 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 text-[2.35rem] font-700 leading-[1.04] text-white sm:text-6xl lg:text-[4.25rem]"
           >
-            {t("Powering industry with")} {" "}
+            {t("Complete Solar, Electrical & Industrial Solutions")}{" "}
             <span className="relative whitespace-nowrap text-solar">
-              {t("solar intelligence")}
+              {t("for every project")}
               <svg
                 className="absolute -bottom-2 left-0 h-2.5 w-full text-solar/50"
                 viewBox="0 0 300 12"
@@ -91,7 +91,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="mt-7 max-w-xl text-[15.5px] leading-relaxed text-white/75 sm:text-lg"
           >
-            {t("Furqan Electric & Solar Energy System supplies solar inverters, VFD drives, LED lighting and industrial electrical equipment — assembled and tested in-house for projects that cannot afford downtime.")}
+            {t("Explore our solar and electrical range, industrial equipment, agricultural machinery and technical support. Ask our team to confirm current products and service availability.")}
           </motion.p>
 
           <motion.div
@@ -118,7 +118,7 @@ export function Hero() {
               className="inline-flex h-13 items-center justify-center gap-2 px-2 text-[14px] font-600 text-white/80 transition hover:text-white sm:px-4"
             >
               <Phone className="size-4" aria-hidden="true" />
-              {t("Talk to an engineer")}
+              {t("Call to inquire")}
             </a>
           </motion.div>
 

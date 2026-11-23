@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, MessageCircle, ArrowUpRight, Linkedin, Facebook, Instagram } from "lucide-react";
+import { Phone, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
 import { LogoLockup } from "@/components/brand/Logo";
 import { categories } from "@/data/products";
 import { navigation, site } from "@/config/site";
-import { buildMailLink, buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
-import { useT } from "@/i18n";
+import { buildTelLink, buildWhatsAppLink, generalInquiryMessage } from "@/lib/contact";
+import { useLanguage, useT } from "@/i18n";
 
 export function Footer() {
   const t = useT();
+  const { language } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -24,24 +25,8 @@ export function Footer() {
               <LogoLockup className="size-24 sm:size-24" />
             </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
-              {t("Furqan Electric and Solar Energy System (SMC) Pvt. Ltd. supplies and manufactures solar inverters, VFD drives, LED lighting and industrial electrical equipment with in-house assembly and testing.")}
+              {t("Furqan Electric and Solar Energy System (SMC) Private Limited is based in Kamar Mushani, Mianwali, Punjab, Pakistan. Ask our team to confirm current products, specifications and service availability.")}
             </p>
-            <div className="mt-6 flex items-center gap-2.5">
-              {[
-                { icon: Linkedin, label: "LinkedIn", href: site.social.linkedin },
-                { icon: Facebook, label: "Facebook", href: site.social.facebook },
-                { icon: Instagram, label: "Instagram", href: site.social.instagram },
-              ].map(({ icon: Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="grid size-9 place-items-center rounded-full ring-1 ring-white/15 text-white/70 transition hover:bg-white/10 hover:text-white"
-                >
-                  <Icon className="size-4" aria-hidden="true" />
-                </a>
-              ))}
-            </div>
           </div>
 
           <nav className="lg:col-span-2" aria-label={t("Company")}>
@@ -86,6 +71,7 @@ export function Footer() {
               <li>
                 <a
                   href={buildTelLink()}
+                  dir="ltr"
                   className="flex items-start gap-2.5 text-white/70 transition hover:text-white"
                 >
                   <Phone className="mt-0.5 size-4 shrink-0 text-electric" aria-hidden="true" />
@@ -94,19 +80,18 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={buildMailLink()}
-                  className="flex items-start gap-2.5 break-all text-white/70 transition hover:text-white"
+                  href={buildTelLink(site.contact.phoneSecondary)}
+                  dir="ltr"
+                  className="flex items-start gap-2.5 text-white/70 transition hover:text-white"
                 >
-                  <Mail className="mt-0.5 size-4 shrink-0 text-electric" aria-hidden="true" />
-                  {site.contact.email}
+                  <Phone className="mt-0.5 size-4 shrink-0 text-electric" aria-hidden="true" />
+                  {site.contact.phoneSecondary}
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-white/70">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-electric" aria-hidden="true" />
                 <span>
-                  {site.contact.addressLine1}
-                  <br />
-                  {site.contact.addressLine2}
+                  {language === "ur" ? site.locationUrdu : <>{site.contact.addressLine1}<br />{site.contact.addressLine2}</>}
                 </span>
               </li>
             </ul>
@@ -125,7 +110,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {site.legalName}. {t("All rights reserved.")}
+            © {year} {language === "ur" ? site.urduLegalName : site.legalName}. {t("All rights reserved.")}
           </p>
           <p className="max-w-xl sm:text-right">
             {t("Visuals are illustrative. Product specifications are confirmed in writing at quotation.")}

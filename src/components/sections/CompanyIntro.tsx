@@ -1,14 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SmartImage } from "@/components/ui/smart-image";
 import { Reveal } from "@/components/motion/Reveal";
 import { useT } from "@/i18n";
 
-const points = [
-  "Solar, industrial and lighting equipment from a single accountable supplier",
-  "In-house assembly and functional testing before dispatch",
-  "Specification help from engineers who work with these systems daily",
-  "Fast-moving stock for project timelines that cannot slip",
+const businessAreas = [
+  "Solar Panels", "Solar Inverters", "Batteries", "VFD Drives", "Electrical Products", "Agricultural Machinery",
 ];
 
 export function CompanyIntro() {
@@ -25,20 +22,17 @@ export function CompanyIntro() {
             id="intro-heading"
             className="mt-4 text-[1.75rem] font-700 leading-[1.12] sm:text-4xl lg:text-[2.6rem]"
           >
-            {t("An electrical partner built around engineering, not just supply")}
+            {t("About Furqan Electric and Solar")}
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-slate-muted sm:text-base">
-            {t("We work with commercial, industrial and residential clients across Pakistan. Our electrical catalogue and solar expertise give project teams one technically capable supplier from design to commissioning.")}
+            {t("Furqan Electric and Solar Energy System (SMC) Private Limited is based in Kamar Mushani, Mianwali, Punjab, Pakistan. Its listed areas include solar, electrical, industrial and agricultural products.")}
           </p>
-
-          <ul className="mt-8 space-y-3.5">
-            {points.map((point) => (
-              <li key={point} className="flex items-start gap-3 text-[14px] leading-relaxed text-slate-ink">
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-electric" aria-hidden="true" />
-                {t(point)}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-7 flex flex-wrap gap-2">
+            {businessAreas.map((area) => <span key={area} className="rounded-full border border-hairline bg-mist px-3.5 py-2 text-xs font-500 text-navy">{t(area)}</span>)}
+          </div>
+          <p className="mt-5 text-sm leading-relaxed text-slate-muted">
+            {t("Product models, specifications, manufacturing or assembly status, availability and service coverage are confirmed on inquiry.")}
+          </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
@@ -52,7 +46,7 @@ export function CompanyIntro() {
               to="/manufacturing"
               className="inline-flex h-11 items-center rounded-full border border-navy/15 px-6 text-[13.5px] font-600 text-navy transition hover:bg-mist"
             >
-              {t("Manufacturing capabilities")}
+              {t("Ask about availability")}
             </Link>
           </div>
         </Reveal>
@@ -72,7 +66,7 @@ export function CompanyIntro() {
           <div className="absolute -bottom-6 -left-4 max-w-[15rem] rounded-2xl border border-hairline bg-white p-5 shadow-soft sm:-left-6">
             <p className="font-display text-lg font-700 leading-snug text-navy">{t("Solar · Industrial · Lighting")}</p>
             <p className="mt-1 text-[12px] leading-snug text-slate-muted">
-              {t("Product ranges backed by practical technical guidance")}
+              {t("Ask about current product and service availability")}
             </p>
           </div>
         </Reveal>

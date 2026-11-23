@@ -9,11 +9,6 @@ export function buildTelLink(phone: string = site.contact.phonePrimary) {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
 
-export function buildMailLink(email: string = site.contact.email, subject?: string) {
-  const params = subject ? `?subject=${encodeURIComponent(subject)}` : "";
-  return `mailto:${email}${params}`;
-}
-
 export const productInquiryMessage = (productName: string, model?: string) =>
   document.documentElement.lang === "ur"
     ? `السلام علیکم فرقان الیکٹرک اینڈ سولر، مجھے ${productName}${model ? ` (ماڈل: ${model})` : ""} کی قیمت اور دستیابی معلوم کرنی ہے۔ براہِ کرم رہنمائی فرمائیں۔`
